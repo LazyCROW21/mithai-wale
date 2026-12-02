@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/auth/auth_models.dart';
 import '../../../core/auth/auth_notifier.dart';
 import '../../../core/database/models/category_model.dart';
+import '../../../l10n/l10n.dart';
 import '../menu_providers.dart';
 import '../widgets/add_edit_menu_item_dialog.dart';
 import '../widgets/manage_categories_dialog.dart';
@@ -22,23 +23,11 @@ class MenuTabletView extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Menu Management',
+        title: Text(
+          context.l10n.navMenu,
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         actions: [
-          SizedBox(
-            width: 240,
-            child: SearchBar(
-              hintText: 'Search items…',
-              leading: const Icon(Icons.search),
-              onChanged: vm.setSearchQuery,
-              padding: const WidgetStatePropertyAll(
-                EdgeInsets.symmetric(horizontal: 14),
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
           if (canEdit)
             OutlinedButton.icon(
               onPressed: () => showManageCategoriesModal(context),
@@ -61,6 +50,25 @@ class MenuTabletView extends ConsumerWidget {
           Expanded(
             child: Column(
               children: [
+                // Search
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 480),
+                      child: SearchBar(
+                        hintText: context.l10n.menuSearchItems,
+                        leading: const Icon(Icons.search),
+                        onChanged: vm.setSearchQuery,
+                        padding: const WidgetStatePropertyAll(
+                          EdgeInsets.symmetric(horizontal: 16),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
                 // Category Filter Bar
                 Container(
                   height: 52,

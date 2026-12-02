@@ -23,9 +23,13 @@ class MenuState {
 
   List<MenuItem> get filteredItems {
     return items.where((item) {
-      final matchesSearch = searchQuery.isEmpty ||
+      final matchesSearch =
+          searchQuery.isEmpty ||
           item.title.toLowerCase().contains(searchQuery.toLowerCase()) ||
-          (item.description?.toLowerCase().contains(searchQuery.toLowerCase()) ?? false);
+          (item.description?.toLowerCase().contains(
+                searchQuery.toLowerCase(),
+              ) ??
+              false);
 
       if (selectedCategoryFilter == 'All') {
         return matchesSearch;
@@ -36,7 +40,8 @@ class MenuState {
         orElse: () => null,
       );
 
-      final matchesCategory = category?.name.toLowerCase() == selectedCategoryFilter.toLowerCase();
+      final matchesCategory =
+          category?.name.toLowerCase() == selectedCategoryFilter.toLowerCase();
       return matchesSearch && matchesCategory;
     }).toList();
   }
@@ -52,7 +57,8 @@ class MenuState {
     return MenuState(
       items: items ?? this.items,
       categories: categories ?? this.categories,
-      selectedCategoryFilter: selectedCategoryFilter ?? this.selectedCategoryFilter,
+      selectedCategoryFilter:
+          selectedCategoryFilter ?? this.selectedCategoryFilter,
       searchQuery: searchQuery ?? this.searchQuery,
       isLoading: isLoading ?? this.isLoading,
       error: error,
@@ -71,6 +77,12 @@ class MenuState {
           error == other.error;
 
   @override
-  int get hashCode =>
-      Object.hash(items, categories, selectedCategoryFilter, searchQuery, isLoading, error);
+  int get hashCode => Object.hash(
+    items,
+    categories,
+    selectedCategoryFilter,
+    searchQuery,
+    isLoading,
+    error,
+  );
 }

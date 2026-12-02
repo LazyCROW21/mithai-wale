@@ -8,6 +8,7 @@ import '../layout/layout_extensions.dart';
 import '../routing/app_destinations.dart';
 import '../routing/router_key.dart';
 import '../routing/routes.dart';
+import 'sync_status_indicator.dart';
 
 /// Persistent app frame around every signed-in screen.
 ///
@@ -47,7 +48,11 @@ class _NewOrderFab extends StatelessWidget {
 // ── Mobile / tablet ──────────────────────────────────────────────────────────
 
 class _BottomBarShell extends StatelessWidget {
-  const _BottomBarShell({required this.session, required this.location, required this.child});
+  const _BottomBarShell({
+    required this.session,
+    required this.location,
+    required this.child,
+  });
 
   final AuthSession session;
   final String location;
@@ -141,9 +146,9 @@ class _BarTab extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: color,
-                  fontWeight: selected ? FontWeight.bold : FontWeight.normal,
-                ),
+              color: color,
+              fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+            ),
           ),
         ],
       ),
@@ -154,7 +159,11 @@ class _BarTab extends StatelessWidget {
 // ── Desktop ──────────────────────────────────────────────────────────────────
 
 class _DesktopShell extends StatelessWidget {
-  const _DesktopShell({required this.session, required this.location, required this.child});
+  const _DesktopShell({
+    required this.session,
+    required this.location,
+    required this.child,
+  });
 
   final AuthSession session;
   final String location;
@@ -179,16 +188,25 @@ class _DesktopShell extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(28, 24, 16, 4),
                 child: Text(
                   l10n.appName,
-                  style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold, color: cs.primary),
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: cs.primary,
+                  ),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(28, 0, 16, 12),
                 child: Text(
                   '${session.name} · ${session.role.label(l10n)}',
-                  style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: cs.onSurfaceVariant,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
+              ),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(16, 0, 16, 4),
+                child: SyncStatusIndicator(),
               ),
               if (session.can(Permission.orders))
                 Padding(
@@ -233,7 +251,8 @@ class MoreBackButton extends StatelessWidget {
   const MoreBackButton({super.key});
 
   /// Use as `AppBar(leading: MoreBackButton.of(context))`.
-  static Widget? of(BuildContext context) => context.isDesktop ? null : const MoreBackButton();
+  static Widget? of(BuildContext context) =>
+      context.isDesktop ? null : const MoreBackButton();
 
   @override
   Widget build(BuildContext context) {

@@ -13,11 +13,10 @@ export const app = new Hono<AppEnv>()
     cors({
       origin: (origin) => {
         if (!origin) return origin;
+        // CORS is effectively disabled outside production: any origin is allowed
+        // (Flutter web on random ports, LAN devices, admin-ui, etc.).
+        if (env.NODE_ENV !== "production") return origin;
         if (env.corsOrigins.includes("*") || env.corsOrigins.includes(origin)) return origin;
-        // Flutter web dev servers pick a random localhost port.
-        if (env.NODE_ENV !== "production" && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
-          return origin;
-        }
         return null;
       },
       allowHeaders: ["Content-Type", "Authorization"],
@@ -35,3 +34,7 @@ export const app = new Hono<AppEnv>()
 
 app.onError(onError);
 app.notFound(onNotFound);
+
+// Vercel entry point: Vercel's Hono detection picks src/app.ts and serves its
+// default export (Bun runtime). Local dev uses src/local.ts instead.
+export default app;

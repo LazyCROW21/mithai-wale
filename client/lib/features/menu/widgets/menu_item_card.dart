@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
+import '../../../l10n/l10n.dart';
 
 import '../../../core/database/models/category_model.dart';
 import '../../../core/database/models/menu_item_model.dart';
@@ -185,8 +186,8 @@ class MenuItemCard extends StatelessWidget {
                                 const SizedBox(width: 8),
                                 Text(
                                   product.isAvailable
-                                      ? 'Mark Out of Stock'
-                                      : 'Mark In Stock',
+                                      ? context.l10n.menuMarkUnavailable
+                                      : context.l10n.menuMarkAvailable,
                                 ),
                               ],
                             ),

@@ -18,7 +18,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get navShop => 'દુકાન';
 
   @override
-  String get navMenu => 'મેનુ';
+  String get navMenu => 'મેનુ આઇટમ્સ';
 
   @override
   String get navOrders => 'ઓર્ડર';
@@ -785,4 +785,13 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get printSetupSaved => 'પ્રિન્ટ સેટઅપ સેવ થયું';
+
+  @override
+  String get menuSearchItems => 'મેનુ આઇટમ્સ શોધો…';
+
+  @override
+  String get menuMarkUnavailable => 'અનુપલબ્ધ તરીકે ચિહ્નિત કરો';
+
+  @override
+  String get menuMarkAvailable => 'ઉપલબ્ધ તરીકે ચિહ્નિત કરો';
 }

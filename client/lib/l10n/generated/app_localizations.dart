@@ -119,7 +119,7 @@ abstract class AppLocalizations {
   /// Navigation bar label for Menu
   ///
   /// In en, this message translates to:
-  /// **'Menu'**
+  /// **'Menu Items'**
   String get navMenu;
 
   /// Navigation bar label for Orders
@@ -1459,6 +1459,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Print setup saved'**
   String get printSetupSaved;
+
+  /// No description provided for @menuSearchItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Search menu items…'**
+  String get menuSearchItems;
+
+  /// No description provided for @menuMarkUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Unavailable'**
+  String get menuMarkUnavailable;
+
+  /// No description provided for @menuMarkAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Available'**
+  String get menuMarkAvailable;
 }
 
 class _AppLocalizationsDelegate

@@ -12,7 +12,7 @@
   "@navShop": {
     "description": "Navigation bar label for Shop"
   },
-  "navMenu": "Menu",
+  "navMenu": "Menu Items",
   "@navMenu": {
     "description": "Navigation bar label for Menu"
   },
@@ -536,5 +536,8 @@
   "printImageTooLarge": "This image is too large. Choose a smaller one.",
   "printInvalidNumber": "Enter a valid number",
   "printPreviewSample": "Preview",
-  "printSetupSaved": "Print setup saved"
+  "printSetupSaved": "Print setup saved",
+  "menuSearchItems": "Search menu items…",
+  "menuMarkUnavailable": "Mark Unavailable",
+  "menuMarkAvailable": "Mark Available"
 }

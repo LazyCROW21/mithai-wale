@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/state/shop_filter.dart';
-import '../../../core/widgets/account_menu_button.dart';
 import '../../../core/routing/router_key.dart';
 import '../../../core/routing/routes.dart';
 import '../../../l10n/l10n.dart';
@@ -17,7 +16,20 @@ class HomeDesktopView extends ConsumerWidget {
 
   static String _formatCurrentDate() {
     final now = DateTime.now();
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
     return '${now.day} ${months[now.month - 1]} ${now.year}';
   }
 
@@ -30,7 +42,6 @@ class HomeDesktopView extends ConsumerWidget {
     return Scaffold(
       body: Row(
         children: [
-
           // Main Content Area
           Expanded(
             child: Column(
@@ -41,25 +52,36 @@ class HomeDesktopView extends ConsumerWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 32),
                   decoration: BoxDecoration(
                     color: cs.surface,
-                    border: Border(bottom: BorderSide(color: cs.outlineVariant.withAlpha(100))),
+                    border: Border(
+                      bottom: BorderSide(
+                        color: cs.outlineVariant.withAlpha(100),
+                      ),
+                    ),
                   ),
                   child: Row(
                     children: [
                       Text(
                         'Business Dashboard',
-                        style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       const SizedBox(width: 12),
                       Chip(
-                        avatar: Icon(Icons.calendar_today, size: 14, color: cs.primary),
+                        avatar: Icon(
+                          Icons.calendar_today,
+                          size: 14,
+                          color: cs.primary,
+                        ),
                         label: Text(_formatCurrentDate()),
                         backgroundColor: cs.surfaceContainerHighest,
                       ),
                       const Spacer(),
                       const ShopFilterButton(),
-                      const AccountMenuButton(),
                       RefreshButton(
-                        onPressed: () => ref.read(homeViewModelProvider.notifier).refreshDashboard(),
+                        onPressed: () => ref
+                            .read(homeViewModelProvider.notifier)
+                            .refreshDashboard(),
                       ),
                       const SizedBox(width: 8),
                       FilledButton.icon(
@@ -83,8 +105,10 @@ class HomeDesktopView extends ConsumerWidget {
                           Expanded(
                             child: HomeKpiCard(
                               title: 'Total Money to Collect',
-                              value: '₹${state.todayMoneyToCollect.toStringAsFixed(0)}',
-                              subtitle: '₹${state.todayNetReceived.toStringAsFixed(0)} collected • ${state.todayOrdersCount} orders',
+                              value:
+                                  '₹${state.todayMoneyToCollect.toStringAsFixed(0)}',
+                              subtitle:
+                                  '₹${state.todayNetReceived.toStringAsFixed(0)} collected • ${state.todayOrdersCount} orders',
                               icon: Icons.account_balance_wallet_outlined,
                               backgroundColor: cs.primaryContainer,
                               foregroundColor: cs.onPrimaryContainer,
@@ -97,7 +121,8 @@ class HomeDesktopView extends ConsumerWidget {
                             child: HomeKpiCard(
                               title: 'Total Order Count',
                               value: '${state.totalOrdersCount}',
-                              subtitle: '${state.todayOrdersCount} placed / delivering today',
+                              subtitle:
+                                  '${state.todayOrdersCount} placed / delivering today',
                               icon: Icons.receipt_long_outlined,
                               backgroundColor: cs.tertiaryContainer,
                               foregroundColor: cs.onTertiaryContainer,
@@ -111,7 +136,7 @@ class HomeDesktopView extends ConsumerWidget {
                             child: HomeKpiCard(
                               title: 'Menu Items to Build',
                               // Today's deliveries only (the card below lists the next 7 days).
- value: '${state.todayItemsToBuild.length}',
+                              value: '${state.todayItemsToBuild.length}',
                               subtitle: context.l10n.homeItemsToBuildTodayDesc,
                               icon: Icons.soup_kitchen_outlined,
                               backgroundColor: cs.secondaryContainer,
@@ -129,17 +154,11 @@ class HomeDesktopView extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // Left Pane: Today's Order Highlight
-                          Expanded(
-                            flex: 6,
-                            child: OrderHighlightSection(),
-                          ),
+                          Expanded(flex: 6, child: OrderHighlightSection()),
                           SizedBox(width: 24),
 
                           // Right Pane: Total Menu Items to Build
-                          Expanded(
-                            flex: 5,
-                            child: MenuItemsToBuildCard(),
-                          ),
+                          Expanded(flex: 5, child: MenuItemsToBuildCard()),
                         ],
                       ),
                     ],

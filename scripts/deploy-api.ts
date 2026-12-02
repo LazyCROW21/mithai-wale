@@ -3,8 +3,8 @@
 //   bun scripts/deploy-api.ts [--preview] [--indexes] [--skip-checks]
 //
 //   --indexes   also ensure MongoDB indexes on the production database. Reads
-//               MONGO_URI / MONGO_DB_NAME / JWT_SECRET from server/.env.production.local
-//               (gitignored) — never from server/.env, which points at local Mongo.
+//               MONGO_URI / MONGO_DB_NAME / JWT_SECRET from server/.env.prod
+//               (gitignored) — never from server/.env*, which point at local Mongo.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { SERVER, config, done, fail, flags, readEnvFile, run, step, tool } from "./_lib";
@@ -23,12 +23,12 @@ if (!flags.has("--skip-checks")) {
 
 if (flags.has("--indexes")) {
   step("Ensure MongoDB indexes (production database)");
-  const envPath = join(SERVER, ".env.production.local");
+  const envPath = join(SERVER, ".env.prod");
   if (!existsSync(envPath)) {
-    fail("server/.env.production.local not found. Put the production MONGO_URI, MONGO_DB_NAME and JWT_SECRET there.");
+    fail("server/.env.prod not found. Copy server/.env.prod.example to server/.env.prod and fill it in.");
   }
   const prodEnv = await readEnvFile(envPath);
-  if (!prodEnv.MONGO_URI) fail("MONGO_URI missing in server/.env.production.local");
+  if (!prodEnv.MONGO_URI || prodEnv.MONGO_URI.startsWith("<")) fail("MONGO_URI missing in server/.env.prod");
   await run("bun", ["run", "db:indexes"], { cwd: SERVER, env: prodEnv });
 }
 
@@ -43,8 +43,16 @@ if (prod) {
   for (let i = 0; i < 5 && !ok; i++) {
     try {
       const res = await fetch(`${config.api.url}/api/v1/health`);
-      console.log(`  ${res.status} ${await res.text()}`);
+      const body = await res.text();
+      console.log(`  ${res.status} ${body.slice(0, 200)}`);
       ok = res.ok;
+      // Not worth retrying: these won't fix themselves.
+      if (body.includes("DEPLOYMENT_NOT_FOUND")) {
+        fail(`${config.api.url} is not a domain of this Vercel project. Set api.url in deploy.config.json to the production domain (vercel inspect <deployment> → Aliases).`);
+      }
+      if (body.includes("FUNCTION_INVOCATION_FAILED")) {
+        fail("The API crashed on startup — usually missing env vars. Run `bun run env:push`, redeploy, and check `vercel logs` in server/.");
+      }
     } catch (err) {
       console.log(`  ${(err as Error).message}`);
     }

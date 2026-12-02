@@ -18,6 +18,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   final _code = TextEditingController();
   final _username = TextEditingController();
   final _password = TextEditingController();
+  final _passwordFocus = FocusNode();
   bool _busy = false;
   bool _obscure = true;
   String? _error;
@@ -27,6 +28,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     _code.dispose();
     _username.dispose();
     _password.dispose();
+    _passwordFocus.dispose();
     super.dispose();
   }
 
@@ -51,6 +53,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             ? l10n.authNetworkError
             : (e.isUnauthorized ? l10n.authInvalidCredentials : l10n.errorGeneric);
       });
+      // Ready for a retry: focus the password with its text selected.
+      _passwordFocus.requestFocus();
+      _password.selection = TextSelection(baseOffset: 0, extentOffset: _password.text.length);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -101,7 +106,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           const SizedBox(height: 24),
                           TextFormField(
                             controller: _code,
-                            enabled: !_busy,
+                            readOnly: _busy,
                             textInputAction: TextInputAction.next,
                             autocorrect: false,
                             decoration: InputDecoration(
@@ -114,7 +119,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           const SizedBox(height: 16),
                           TextFormField(
                             controller: _username,
-                            enabled: !_busy,
+                            readOnly: _busy,
                             textInputAction: TextInputAction.next,
                             autocorrect: false,
                             autofillHints: const [AutofillHints.username],
@@ -128,7 +133,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           const SizedBox(height: 16),
                           TextFormField(
                             controller: _password,
-                            enabled: !_busy,
+                            focusNode: _passwordFocus,
+                            readOnly: _busy,
                             obscureText: _obscure,
                             textInputAction: TextInputAction.done,
                             autofillHints: const [AutofillHints.password],

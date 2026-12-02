@@ -1,5 +1,16 @@
+import { getServers, setServers } from "node:dns";
 import { MongoClient, type Db, type Collection, type Document } from "mongodb";
 import { env } from "../config/env";
+
+// Bun on Windows can't read some system DNS setups (e.g. an IPv6 link-local
+// router DNS) and falls back to 127.0.0.1, so mongodb+srv:// SRV lookups fail
+// with ECONNREFUSED. Use public resolvers in that case. Never triggers on Vercel.
+if (process.platform === "win32" && env.MONGO_URI.startsWith("mongodb+srv://")) {
+  const servers = getServers();
+  if (servers.length === 0 || servers.every((s) => s === "127.0.0.1" || s === "::1")) {
+    setServers(["1.1.1.1", "8.8.8.8"]);
+  }
+}
 
 let client: MongoClient | null = null;
 let db: Db | null = null;

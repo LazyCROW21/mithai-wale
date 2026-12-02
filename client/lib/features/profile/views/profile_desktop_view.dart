@@ -17,7 +17,6 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
   late TextEditingController _shopNameCtrl;
   late TextEditingController _shopAddressCtrl;
 
-
   @override
   void initState() {
     super.initState();
@@ -44,8 +43,10 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
     if (_nameCtrl.text != state.name) _nameCtrl.text = state.name;
     if (_pwdCtrl.text != state.password) _pwdCtrl.text = state.password;
     if (_phoneCtrl.text != state.phone) _phoneCtrl.text = state.phone;
-    if (_shopNameCtrl.text != state.shopName) _shopNameCtrl.text = state.shopName;
-    if (_shopAddressCtrl.text != state.shopAddress) _shopAddressCtrl.text = state.shopAddress;
+    if (_shopNameCtrl.text != state.shopName)
+      _shopNameCtrl.text = state.shopName;
+    if (_shopAddressCtrl.text != state.shopAddress)
+      _shopAddressCtrl.text = state.shopAddress;
   }
 
   @override
@@ -60,7 +61,8 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
           ),
         );
       }
-      if (next.errorMessage != null && next.errorMessage != prev?.errorMessage) {
+      if (next.errorMessage != null &&
+          next.errorMessage != prev?.errorMessage) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(next.errorMessage!),
@@ -80,7 +82,6 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
     return Scaffold(
       body: Row(
         children: [
-
           // Main Content Body
           Expanded(
             child: Column(
@@ -91,29 +92,17 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
                   padding: const EdgeInsets.symmetric(horizontal: 32),
                   decoration: BoxDecoration(
                     color: cs.surface,
-                    border: Border(bottom: BorderSide(color: cs.outlineVariant)),
+                    border: Border(
+                      bottom: BorderSide(color: cs.outlineVariant),
+                    ),
                   ),
                   child: Row(
                     children: [
                       Text(
                         'Profile Settings',
-                        style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-                      ),
-                      const Spacer(),
-                      FilledButton.icon(
-                        onPressed: state.isSaving
-                            ? null
-                            : () async {
-                                await vm.saveProfile();
-                              },
-                        icon: state.isSaving
-                            ? const SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                              )
-                            : const Icon(Icons.save_outlined),
-                        label: const Text('Save Changes'),
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ],
                   ),
@@ -134,10 +123,14 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
                                   // Profile Banner Card
                                   Card(
                                     elevation: 0,
-                                    color: cs.primaryContainer.withValues(alpha: 0.4),
+                                    color: cs.primaryContainer.withValues(
+                                      alpha: 0.4,
+                                    ),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(16),
-                                      side: BorderSide(color: cs.outlineVariant),
+                                      side: BorderSide(
+                                        color: cs.outlineVariant,
+                                      ),
                                     ),
                                     child: Padding(
                                       padding: const EdgeInsets.all(24.0),
@@ -147,7 +140,9 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
                                             radius: 36,
                                             backgroundColor: cs.primary,
                                             child: Text(
-                                              state.name.isNotEmpty ? state.name[0].toUpperCase() : 'U',
+                                              state.name.isNotEmpty
+                                                  ? state.name[0].toUpperCase()
+                                                  : 'U',
                                               style: TextStyle(
                                                 fontSize: 32,
                                                 fontWeight: FontWeight.bold,
@@ -158,20 +153,29 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
                                           const SizedBox(width: 20),
                                           Expanded(
                                             child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
                                               children: [
                                                 Text(
                                                   state.name,
-                                                  style: theme.textTheme.headlineSmall?.copyWith(
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                                  style: theme
+                                                      .textTheme
+                                                      .headlineSmall
+                                                      ?.copyWith(
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
                                                 ),
                                                 const SizedBox(height: 4),
                                                 Text(
                                                   state.shopName,
-                                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                                    color: cs.onSurfaceVariant,
-                                                  ),
+                                                  style: theme
+                                                      .textTheme
+                                                      .bodyMedium
+                                                      ?.copyWith(
+                                                        color:
+                                                            cs.onSurfaceVariant,
+                                                      ),
                                                 ),
                                               ],
                                             ),
@@ -185,17 +189,20 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
                                   // Personal Information Section
                                   Text(
                                     'Personal Details',
-                                    style: theme.textTheme.titleMedium?.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                      color: cs.primary,
-                                    ),
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: cs.primary,
+                                        ),
                                   ),
                                   const SizedBox(height: 16),
                                   Card(
                                     elevation: 0,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      side: BorderSide(color: cs.outlineVariant),
+                                      side: BorderSide(
+                                        color: cs.outlineVariant,
+                                      ),
                                     ),
                                     child: Padding(
                                       padding: const EdgeInsets.all(24.0),
@@ -206,7 +213,9 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
                                             controller: _nameCtrl,
                                             decoration: const InputDecoration(
                                               labelText: 'Full Name',
-                                              prefixIcon: Icon(Icons.person_outlined),
+                                              prefixIcon: Icon(
+                                                Icons.person_outlined,
+                                              ),
                                               border: OutlineInputBorder(),
                                             ),
                                             onChanged: vm.updateName,
@@ -215,19 +224,26 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
                                           // 2. Password (pwd)
                                           TextFormField(
                                             controller: _pwdCtrl,
-                                            obscureText: !state.isPasswordVisible,
+                                            obscureText:
+                                                !state.isPasswordVisible,
                                             decoration: InputDecoration(
                                               labelText: 'Password',
-                                              prefixIcon: const Icon(Icons.lock_outlined),
+                                              prefixIcon: const Icon(
+                                                Icons.lock_outlined,
+                                              ),
                                               suffixIcon: IconButton(
                                                 icon: Icon(
                                                   state.isPasswordVisible
-                                                      ? Icons.visibility_off_outlined
-                                                      : Icons.visibility_outlined,
+                                                      ? Icons
+                                                            .visibility_off_outlined
+                                                      : Icons
+                                                            .visibility_outlined,
                                                 ),
-                                                onPressed: vm.togglePasswordVisibility,
+                                                onPressed:
+                                                    vm.togglePasswordVisibility,
                                               ),
-                                              border: const OutlineInputBorder(),
+                                              border:
+                                                  const OutlineInputBorder(),
                                             ),
                                             onChanged: vm.updatePassword,
                                           ),
@@ -238,7 +254,9 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
                                             keyboardType: TextInputType.phone,
                                             decoration: const InputDecoration(
                                               labelText: 'Phone Number',
-                                              prefixIcon: Icon(Icons.phone_outlined),
+                                              prefixIcon: Icon(
+                                                Icons.phone_outlined,
+                                              ),
                                               border: OutlineInputBorder(),
                                             ),
                                             onChanged: vm.updatePhone,
@@ -252,17 +270,20 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
                                   // Shop Details Section
                                   Text(
                                     'Shop Details',
-                                    style: theme.textTheme.titleMedium?.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                      color: cs.primary,
-                                    ),
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: cs.primary,
+                                        ),
                                   ),
                                   const SizedBox(height: 16),
                                   Card(
                                     elevation: 0,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      side: BorderSide(color: cs.outlineVariant),
+                                      side: BorderSide(
+                                        color: cs.outlineVariant,
+                                      ),
                                     ),
                                     child: Padding(
                                       padding: const EdgeInsets.all(24.0),
@@ -273,7 +294,9 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
                                             controller: _shopNameCtrl,
                                             decoration: const InputDecoration(
                                               labelText: 'Shop Name',
-                                              prefixIcon: Icon(Icons.store_outlined),
+                                              prefixIcon: Icon(
+                                                Icons.store_outlined,
+                                              ),
                                               border: OutlineInputBorder(),
                                             ),
                                             onChanged: vm.updateShopName,
@@ -285,7 +308,9 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
                                             maxLines: 3,
                                             decoration: const InputDecoration(
                                               labelText: 'Shop Address',
-                                              prefixIcon: Icon(Icons.location_on_outlined),
+                                              prefixIcon: Icon(
+                                                Icons.location_on_outlined,
+                                              ),
                                               border: OutlineInputBorder(),
                                               alignLabelWithHint: true,
                                             ),
@@ -315,7 +340,10 @@ class _ProfileDesktopViewState extends ConsumerState<ProfileDesktopView> {
                                               ),
                                             )
                                           : const Icon(Icons.save),
-                                      label: const Text('Save Profile Settings', style: TextStyle(fontSize: 16)),
+                                      label: const Text(
+                                        'Save Profile Settings',
+                                        style: TextStyle(fontSize: 16),
+                                      ),
                                     ),
                                   ),
                                 ],

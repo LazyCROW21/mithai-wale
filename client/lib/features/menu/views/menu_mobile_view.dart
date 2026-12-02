@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/auth/auth_models.dart';
 import '../../../core/auth/auth_notifier.dart';
 import '../../../core/database/models/category_model.dart';
+import '../../../l10n/l10n.dart';
 import '../menu_providers.dart';
 import '../widgets/add_edit_menu_item_dialog.dart';
 import '../widgets/manage_categories_dialog.dart';
@@ -22,8 +23,8 @@ class MenuMobileView extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Menu Management',
+        title: Text(
+          context.l10n.navMenu,
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         actions: [
@@ -41,7 +42,7 @@ class MenuMobileView extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: SearchBar(
-              hintText: 'Search menu items…',
+              hintText: context.l10n.menuSearchItems,
               leading: const Icon(Icons.search),
               onChanged: vm.setSearchQuery,
               padding: const WidgetStatePropertyAll(

@@ -18,7 +18,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navShop => 'Shop';
 
   @override
-  String get navMenu => 'Menu';
+  String get navMenu => 'Menu Items';
 
   @override
   String get navOrders => 'Orders';
@@ -787,4 +787,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printSetupSaved => 'Print setup saved';
+
+  @override
+  String get menuSearchItems => 'Search menu items…';
+
+  @override
+  String get menuMarkUnavailable => 'Mark Unavailable';
+
+  @override
+  String get menuMarkAvailable => 'Mark Available';
 }

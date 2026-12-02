@@ -1,7 +1,7 @@
 {
   "$comment": "Public deploy settings (no secrets). Secrets live in Vercel / Cloudflare project settings. API_URL env var overrides api.url for a single build.",
   "api": {
-    "url": "https://mithai-wale-api.vercel.app"
+    "url": "https://mithai-wale.vercel.app"
   },
   "app": {
     "cloudflareProject": "mithai-wale-app",

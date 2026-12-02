@@ -52,18 +52,26 @@ interface RunOptions {
   env?: Record<string, string>;
   /** Capture stdout (still echoed) and return it. */
   capture?: boolean;
+  /** Write this to the command's stdin (keeps secrets out of argv / shell history). */
+  input?: string;
+  /** Don't echo the command line. */
+  quiet?: boolean;
 }
 
 /** Runs a command, streaming output; exits the script if it fails. */
 export async function run(cmd: string, args: string[], opts: RunOptions): Promise<string> {
-  console.log(`$ ${cmd} ${args.join(" ")}   [${relative(ROOT, opts.cwd) || "."}]`);
+  if (!opts.quiet) console.log(`$ ${cmd} ${args.join(" ")}   [${relative(ROOT, opts.cwd) || "."}]`);
   const proc = Bun.spawn([tool(cmd), ...args], {
     cwd: opts.cwd,
     env: { ...process.env, ...opts.env },
-    stdin: "inherit",
+    stdin: opts.input !== undefined ? "pipe" : "inherit",
     stdout: opts.capture ? "pipe" : "inherit",
     stderr: "inherit",
   });
+  if (opts.input !== undefined && proc.stdin && typeof proc.stdin !== "number") {
+    proc.stdin.write(opts.input);
+    await proc.stdin.end();
+  }
   let out = "";
   if (opts.capture && proc.stdout) {
     const decoder = new TextDecoder();

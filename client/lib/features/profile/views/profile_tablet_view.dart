@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/layout/layout_extensions.dart';
 import '../../../core/widgets/app_shell.dart';
 import '../profile_providers.dart';
 
@@ -44,8 +45,10 @@ class _ProfileTabletViewState extends ConsumerState<ProfileTabletView> {
     if (_nameCtrl.text != state.name) _nameCtrl.text = state.name;
     if (_pwdCtrl.text != state.password) _pwdCtrl.text = state.password;
     if (_phoneCtrl.text != state.phone) _phoneCtrl.text = state.phone;
-    if (_shopNameCtrl.text != state.shopName) _shopNameCtrl.text = state.shopName;
-    if (_shopAddressCtrl.text != state.shopAddress) _shopAddressCtrl.text = state.shopAddress;
+    if (_shopNameCtrl.text != state.shopName)
+      _shopNameCtrl.text = state.shopName;
+    if (_shopAddressCtrl.text != state.shopAddress)
+      _shopAddressCtrl.text = state.shopAddress;
   }
 
   @override
@@ -60,7 +63,8 @@ class _ProfileTabletViewState extends ConsumerState<ProfileTabletView> {
           ),
         );
       }
-      if (next.errorMessage != null && next.errorMessage != prev?.errorMessage) {
+      if (next.errorMessage != null &&
+          next.errorMessage != prev?.errorMessage) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(next.errorMessage!),
@@ -90,32 +94,44 @@ class _ProfileTabletViewState extends ConsumerState<ProfileTabletView> {
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   decoration: BoxDecoration(
                     color: cs.surface,
-                    border: Border(bottom: BorderSide(color: cs.outlineVariant)),
+                    border: Border(
+                      bottom: BorderSide(color: cs.outlineVariant),
+                    ),
                   ),
                   child: Row(
                     children: [
-                      const MoreBackButton(),
-                      const SizedBox(width: 8),
+                      // Desktop has the side bar: no back button, and the
+                      // form's own save button is enough.
+                      if (!context.isDesktop) ...[
+                        const MoreBackButton(),
+                        const SizedBox(width: 8),
+                      ],
                       Text(
                         'Profile Settings',
-                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       const Spacer(),
-                      FilledButton.icon(
-                        onPressed: state.isSaving
-                            ? null
-                            : () async {
-                                await vm.saveProfile();
-                              },
-                        icon: state.isSaving
-                            ? const SizedBox(
-                                width: 16,
-                                height: 16,
-                                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                              )
-                            : const Icon(Icons.save_outlined, size: 18),
-                        label: const Text('Save'),
-                      ),
+                      if (!context.isDesktop)
+                        FilledButton.icon(
+                          onPressed: state.isSaving
+                              ? null
+                              : () async {
+                                  await vm.saveProfile();
+                                },
+                          icon: state.isSaving
+                              ? const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : const Icon(Icons.save_outlined, size: 18),
+                          label: const Text('Save'),
+                        ),
                     ],
                   ),
                 ),
@@ -132,7 +148,9 @@ class _ProfileTabletViewState extends ConsumerState<ProfileTabletView> {
                               // Avatar Card
                               Card(
                                 elevation: 0,
-                                color: cs.primaryContainer.withValues(alpha: 0.4),
+                                color: cs.primaryContainer.withValues(
+                                  alpha: 0.4,
+                                ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                   side: BorderSide(color: cs.outlineVariant),
@@ -145,7 +163,9 @@ class _ProfileTabletViewState extends ConsumerState<ProfileTabletView> {
                                         radius: 28,
                                         backgroundColor: cs.primary,
                                         child: Text(
-                                          state.name.isNotEmpty ? state.name[0].toUpperCase() : 'U',
+                                          state.name.isNotEmpty
+                                              ? state.name[0].toUpperCase()
+                                              : 'U',
                                           style: TextStyle(
                                             fontSize: 24,
                                             fontWeight: FontWeight.bold,
@@ -156,19 +176,22 @@ class _ProfileTabletViewState extends ConsumerState<ProfileTabletView> {
                                       const SizedBox(width: 16),
                                       Expanded(
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               state.name,
-                                              style: theme.textTheme.titleMedium?.copyWith(
-                                                fontWeight: FontWeight.bold,
-                                              ),
+                                              style: theme.textTheme.titleMedium
+                                                  ?.copyWith(
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
                                             ),
                                             Text(
                                               state.shopName,
-                                              style: theme.textTheme.bodySmall?.copyWith(
-                                                color: cs.onSurfaceVariant,
-                                              ),
+                                              style: theme.textTheme.bodySmall
+                                                  ?.copyWith(
+                                                    color: cs.onSurfaceVariant,
+                                                  ),
                                             ),
                                           ],
                                         ),
@@ -189,21 +212,25 @@ class _ProfileTabletViewState extends ConsumerState<ProfileTabletView> {
                                 child: Padding(
                                   padding: const EdgeInsets.all(20.0),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         'Personal Info',
-                                        style: theme.textTheme.titleSmall?.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: cs.primary,
-                                        ),
+                                        style: theme.textTheme.titleSmall
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              color: cs.primary,
+                                            ),
                                       ),
                                       const SizedBox(height: 12),
                                       TextFormField(
                                         controller: _nameCtrl,
                                         decoration: const InputDecoration(
                                           labelText: 'Name',
-                                          prefixIcon: Icon(Icons.person_outlined),
+                                          prefixIcon: Icon(
+                                            Icons.person_outlined,
+                                          ),
                                           border: OutlineInputBorder(),
                                         ),
                                         onChanged: vm.updateName,
@@ -214,14 +241,18 @@ class _ProfileTabletViewState extends ConsumerState<ProfileTabletView> {
                                         obscureText: !state.isPasswordVisible,
                                         decoration: InputDecoration(
                                           labelText: 'Password',
-                                          prefixIcon: const Icon(Icons.lock_outlined),
+                                          prefixIcon: const Icon(
+                                            Icons.lock_outlined,
+                                          ),
                                           suffixIcon: IconButton(
                                             icon: Icon(
                                               state.isPasswordVisible
-                                                  ? Icons.visibility_off_outlined
+                                                  ? Icons
+                                                        .visibility_off_outlined
                                                   : Icons.visibility_outlined,
                                             ),
-                                            onPressed: vm.togglePasswordVisibility,
+                                            onPressed:
+                                                vm.togglePasswordVisibility,
                                           ),
                                           border: const OutlineInputBorder(),
                                         ),
@@ -233,7 +264,9 @@ class _ProfileTabletViewState extends ConsumerState<ProfileTabletView> {
                                         keyboardType: TextInputType.phone,
                                         decoration: const InputDecoration(
                                           labelText: 'Phone',
-                                          prefixIcon: Icon(Icons.phone_outlined),
+                                          prefixIcon: Icon(
+                                            Icons.phone_outlined,
+                                          ),
                                           border: OutlineInputBorder(),
                                         ),
                                         onChanged: vm.updatePhone,
@@ -241,17 +274,20 @@ class _ProfileTabletViewState extends ConsumerState<ProfileTabletView> {
                                       const SizedBox(height: 24),
                                       Text(
                                         'Shop Info',
-                                        style: theme.textTheme.titleSmall?.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: cs.primary,
-                                        ),
+                                        style: theme.textTheme.titleSmall
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              color: cs.primary,
+                                            ),
                                       ),
                                       const SizedBox(height: 12),
                                       TextFormField(
                                         controller: _shopNameCtrl,
                                         decoration: const InputDecoration(
                                           labelText: 'Shop Name',
-                                          prefixIcon: Icon(Icons.store_outlined),
+                                          prefixIcon: Icon(
+                                            Icons.store_outlined,
+                                          ),
                                           border: OutlineInputBorder(),
                                         ),
                                         onChanged: vm.updateShopName,
@@ -262,7 +298,9 @@ class _ProfileTabletViewState extends ConsumerState<ProfileTabletView> {
                                         maxLines: 2,
                                         decoration: const InputDecoration(
                                           labelText: 'Shop Address',
-                                          prefixIcon: Icon(Icons.location_on_outlined),
+                                          prefixIcon: Icon(
+                                            Icons.location_on_outlined,
+                                          ),
                                           border: OutlineInputBorder(),
                                           alignLabelWithHint: true,
                                         ),
@@ -282,12 +320,15 @@ class _ProfileTabletViewState extends ConsumerState<ProfileTabletView> {
                                               ? const SizedBox(
                                                   width: 18,
                                                   height: 18,
-                                                  child: CircularProgressIndicator(
-                                                    strokeWidth: 2,
-                                                    color: Colors.white,
-                                                  ),
+                                                  child:
+                                                      CircularProgressIndicator(
+                                                        strokeWidth: 2,
+                                                        color: Colors.white,
+                                                      ),
                                                 )
-                                              : const Text('Save Profile Settings'),
+                                              : const Text(
+                                                  'Save Profile Settings',
+                                                ),
                                         ),
                                       ),
                                     ],

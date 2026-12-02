@@ -44,8 +44,10 @@ class _ProfileMobileViewState extends ConsumerState<ProfileMobileView> {
     if (_nameCtrl.text != state.name) _nameCtrl.text = state.name;
     if (_pwdCtrl.text != state.password) _pwdCtrl.text = state.password;
     if (_phoneCtrl.text != state.phone) _phoneCtrl.text = state.phone;
-    if (_shopNameCtrl.text != state.shopName) _shopNameCtrl.text = state.shopName;
-    if (_shopAddressCtrl.text != state.shopAddress) _shopAddressCtrl.text = state.shopAddress;
+    if (_shopNameCtrl.text != state.shopName)
+      _shopNameCtrl.text = state.shopName;
+    if (_shopAddressCtrl.text != state.shopAddress)
+      _shopAddressCtrl.text = state.shopAddress;
   }
 
   @override
@@ -60,7 +62,8 @@ class _ProfileMobileViewState extends ConsumerState<ProfileMobileView> {
           ),
         );
       }
-      if (next.errorMessage != null && next.errorMessage != prev?.errorMessage) {
+      if (next.errorMessage != null &&
+          next.errorMessage != prev?.errorMessage) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(next.errorMessage!),
@@ -120,11 +123,15 @@ class _ProfileMobileViewState extends ConsumerState<ProfileMobileView> {
                   const SizedBox(height: 12),
                   Text(
                     state.name,
-                    style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   Text(
                     state.shopName,
-                    style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: cs.onSurfaceVariant,
+                    ),
                   ),
                   const SizedBox(height: 20),
 
@@ -240,7 +247,10 @@ class _ProfileMobileViewState extends ConsumerState<ProfileMobileView> {
                           ? const SizedBox(
                               width: 20,
                               height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
                             )
                           : const Text('Save Changes'),
                     ),

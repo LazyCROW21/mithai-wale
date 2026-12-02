@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/auth/auth_models.dart';
 import '../../../core/auth/auth_notifier.dart';
 import '../../../core/database/models/category_model.dart';
+import '../../../l10n/l10n.dart';
 import '../menu_providers.dart';
 import '../widgets/add_edit_menu_item_dialog.dart';
 import '../widgets/manage_categories_dialog.dart';
@@ -41,21 +42,9 @@ class MenuDesktopView extends ConsumerWidget {
                   child: Row(
                     children: [
                       Text(
-                        'Menu Management',
+                        context.l10n.navMenu,
                         style: theme.textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(width: 24),
-                      SizedBox(
-                        width: 280,
-                        child: SearchBar(
-                          hintText: 'Search items…',
-                          leading: const Icon(Icons.search, size: 20),
-                          onChanged: vm.setSearchQuery,
-                          padding: const WidgetStatePropertyAll(
-                            EdgeInsets.symmetric(horizontal: 14),
-                          ),
                         ),
                       ),
                       const Spacer(),
@@ -73,6 +62,25 @@ class MenuDesktopView extends ConsumerWidget {
                           label: const Text('Add Menu Item'),
                         ),
                     ],
+                  ),
+                ),
+
+                // Search
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 12, 24, 8),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 480),
+                      child: SearchBar(
+                        hintText: context.l10n.menuSearchItems,
+                        leading: const Icon(Icons.search),
+                        onChanged: vm.setSearchQuery,
+                        padding: const WidgetStatePropertyAll(
+                          EdgeInsets.symmetric(horizontal: 16),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
 

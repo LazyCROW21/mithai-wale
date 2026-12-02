@@ -1,7 +1,8 @@
 # Never upload local secrets — production env vars live in Vercel project settings.
 .env
 .env.*
-!.env.example
+.env.prod
+.env.prod.example
 
 node_modules
 Dockerfile
