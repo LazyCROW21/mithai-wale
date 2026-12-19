@@ -794,4 +794,202 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get menuMarkAvailable => 'ઉપલબ્ધ તરીકે ચિહ્નિત કરો';
+
+  @override
+  String get inventorySelectMenuItem => 'મેનુ આઇટમ પસંદ કરો';
+
+  @override
+  String get inventoryNoMenuItems =>
+      'કોઈ મેનુ આઇટમ ઉપલબ્ધ નથી. પહેલા મેનુમાં આઇટમ ઉમેરો.';
+
+  @override
+  String get inventoryAllMenuAdded =>
+      'બધી મેનુ આઇટમ્સ પહેલેથી જ આ દુકાનની ઇન્વેન્ટરીમાં છે.';
+
+  @override
+  String get inventoryReason => 'ફેરફારનું કારણ';
+
+  @override
+  String get inventoryReasonHint => 'દા.ત., નવો સ્ટોક, બગાડ, સુધારો';
+
+  @override
+  String get inventoryReasonRequired => 'કૃપા કરીને કારણ દાખલ કરો';
+
+  @override
+  String get inventoryReasonRestock => 'નવો સ્ટોક';
+
+  @override
+  String get inventoryReasonWastage => 'બગાડ';
+
+  @override
+  String get inventoryReasonCorrection => 'સુધારો';
+
+  @override
+  String get inventoryReasonProduction => 'ઉત્પાદન';
+
+  @override
+  String inventoryLastReason(String reason) {
+    return 'છેલ્લું કારણ: $reason';
+  }
+
+  @override
+  String get inventorySmartManage => 'સ્માર્ટ સ્ટોક મેનેજ';
+
+  @override
+  String get inventorySmartManageSubtitle =>
+      'ઓર્ડર મુજબ વેચાણની આઇટમ્સ જુઓ અને સ્ટોકમાંથી ઘટાડો';
+
+  @override
+  String get inventoryDateRange => 'તારીખની શ્રેણી';
+
+  @override
+  String get inventoryToday => 'આજે';
+
+  @override
+  String get inventoryNoSalesInRange =>
+      'પસંદ કરેલી તારીખની શ્રેણી માટે કોઈ વેચાણ આઇટમ મળી નથી.';
+
+  @override
+  String inventoryOrderHeader(String id) {
+    return 'ઓર્ડર $id';
+  }
+
+  @override
+  String get inventoryItemColumn => 'આઇટમ';
+
+  @override
+  String get inventoryUnitColumn => 'એકમ';
+
+  @override
+  String get inventoryQtyColumn => 'જથ્થો';
+
+  @override
+  String get inventoryStockColumn => 'સ્ટોકમાં';
+
+  @override
+  String get inventoryNotInStock => 'ઇન્વેન્ટરીમાં નથી';
+
+  @override
+  String get inventoryApplyStockChanges => 'સ્ટોક ફેરફારો લાગુ કરો';
+
+  @override
+  String get inventoryUpdateOrderQty =>
+      'જો ફેરફાર કર્યો હોય તો ઓર્ડરનો જથ્થો પણ અપડેટ કરો';
+
+  @override
+  String inventorySmartSuccess(int count) {
+    return '$count આઇટમ(સ) માટે સ્ટોક અપડેટ થયો';
+  }
+
+  @override
+  String inventoryInsufficientStockFor(String name) {
+    return '$name માટે પૂરતો સ્ટોક નથી';
+  }
+
+  @override
+  String inventoryDefaultSalesReason(String range) {
+    return 'વેચાણ કપાત ($range)';
+  }
+
+  @override
+  String get auditFeatureOrder => 'ઓર્ડર';
+
+  @override
+  String get auditFeaturePaymentLedger => 'પેમેન્ટ ખાતાવહી';
+
+  @override
+  String get auditFeatureMenuItem => 'મેનુ આઇટમ્સ';
+
+  @override
+  String get auditFeatureInventory => 'ઇન્વેન્ટરી';
+
+  @override
+  String get auditActionCreate => 'બનાવ્યું';
+
+  @override
+  String get auditActionUpdate => 'અપડેટ કર્યું';
+
+  @override
+  String get auditActionDelete => 'કાઢી નાખ્યું';
+
+  @override
+  String get auditActionAdjust => 'સમાયોજિત';
+
+  @override
+  String get auditSearchHint => 'સારાંશ, રેકોર્ડ અથવા કરનાર દ્વારા શોધો...';
+
+  @override
+  String get auditFilterFeature => 'વિભાગ';
+
+  @override
+  String get auditFilterAllFeatures => 'બધા વિભાગો';
+
+  @override
+  String get auditFilterActor => 'કરનાર';
+
+  @override
+  String get auditFilterAllActors => 'બધા કરનારા';
+
+  @override
+  String get auditFilterDateTime => 'તારીખ અને સમય';
+
+  @override
+  String get auditFilterClear => 'ફિલ્ટર્સ સાફ કરો';
+
+  @override
+  String get auditFilterFrom => 'શરૂઆત';
+
+  @override
+  String get auditFilterTo => 'અંત';
+
+  @override
+  String get auditFilterApply => 'લાગુ કરો';
+
+  @override
+  String get auditEmptyTitle => 'કોઈ ઓડિટ લોગ મળ્યા નથી';
+
+  @override
+  String get auditEmptyBody =>
+      'તમારી શોધ અથવા ફિલ્ટર માપદંડ બદલીને પ્રયાસ કરો.';
+
+  @override
+  String auditResultsCount(int shown, int total) {
+    return '$total માંથી $shown લોગ';
+  }
+
+  @override
+  String get auditLoadMore => 'વધુ લોડ કરો';
+
+  @override
+  String get auditDetailsTitle => 'ઓડિટ લોગ વિગતો';
+
+  @override
+  String get auditFieldFeature => 'વિભાગ';
+
+  @override
+  String get auditFieldAction => 'ક્રિયા';
+
+  @override
+  String get auditFieldActor => 'કરનાર';
+
+  @override
+  String get auditFieldEntity => 'રેકોર્ડ';
+
+  @override
+  String get auditFieldTimestamp => 'તારીખ અને સમય';
+
+  @override
+  String get auditFieldSummary => 'સારાંશ';
+
+  @override
+  String get auditFieldDetails => 'ફેરફારની વિગતો';
+
+  @override
+  String get auditFieldDevice => 'ઉપકરણ';
+
+  @override
+  String get auditSelectDate => 'તારીખ પસંદ કરો';
+
+  @override
+  String get auditSelectTime => 'સમય પસંદ કરો';
 }

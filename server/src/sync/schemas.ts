@@ -62,9 +62,10 @@ export const paymentDoc = z.object({
 });
 
 export const inventoryDoc = z.object({
-  name: z.string().min(1),
+  menuItemId: z.string().min(1),
   unit: z.string().min(1),
   quantity: z.number().min(0).default(0),
   lowStockThreshold: z.number().min(0).default(0),
+  lastAdjustReason: z.string().max(500).nullish(),
   createdAt: isoDate.optional(),
 });

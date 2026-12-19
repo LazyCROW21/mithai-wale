@@ -22,9 +22,7 @@ Future<void> showEditOrderModal(BuildContext context, OrderModel order) {
     return showDialog<void>(
       context: context,
       useSafeArea: false,
-      builder: (ctx) => Dialog.fullscreen(
-        child: OrderEditView(order: order),
-      ),
+      builder: (ctx) => Dialog.fullscreen(child: OrderEditView(order: order)),
     );
   } else {
     return showDialog<void>(
@@ -41,11 +39,7 @@ Future<void> showEditOrderModal(BuildContext context, OrderModel order) {
 }
 
 class OrderEditView extends ConsumerStatefulWidget {
-  const OrderEditView({
-    super.key,
-    required this.order,
-    this.scrollController,
-  });
+  const OrderEditView({super.key, required this.order, this.scrollController});
 
   final OrderModel order;
   final ScrollController? scrollController;
@@ -65,7 +59,10 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
   late List<OrderItemDetail> _items;
 
   /// Overall status derived from the per-date statuses.
-  String get _overallStatus => OrderStatus.derive(_items.map((i) => i.status), fallback: widget.order.status);
+  String get _overallStatus => OrderStatus.derive(
+    _items.map((i) => i.status),
+    fallback: widget.order.status,
+  );
   DiscountType? _discountType;
   String? _discountError;
 
@@ -81,8 +78,8 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
     _discountController = TextEditingController(
       text: o.discountAmount > 0
           ? (o.discountAmount % 1 == 0
-              ? o.discountAmount.toInt().toString()
-              : o.discountAmount.toString())
+                ? o.discountAmount.toInt().toString()
+                : o.discountAmount.toString())
           : '',
     );
     _items = OrderModel.sortLines(o.items);
@@ -134,13 +131,17 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
     }
     if (_discountType == DiscountType.percentage) {
       if (amount >= 100) {
-        setState(() => _discountError = 'Percentage discount must be less than 100%');
+        setState(
+          () => _discountError = 'Percentage discount must be less than 100%',
+        );
         return false;
       }
     } else if (_discountType == DiscountType.flat) {
       if (amount >= _subtotal) {
-        setState(() => _discountError =
-            'Flat discount must be less than bill total (₹${_subtotal.toStringAsFixed(2)})');
+        setState(
+          () => _discountError =
+              'Flat discount must be less than bill total (₹${_subtotal.toStringAsFixed(2)})',
+        );
         return false;
       }
     }
@@ -149,16 +150,36 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
 
   String _formatDate(DateTime date) {
     final months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     return '${date.day} ${months[date.month - 1]} ${date.year}';
   }
 
   String _formatDateOnly(DateTime dt) {
     final months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     return '${dt.day} ${months[dt.month - 1]} ${dt.year}';
   }
@@ -170,9 +191,10 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
     return '$hour:$min $ampm';
   }
 
-
   Future<void> _showAddItemDialog() async {
-    final menuRepo = sl.isRegistered<IMenuRepository>() ? sl<IMenuRepository>() : null;
+    final menuRepo = sl.isRegistered<IMenuRepository>()
+        ? sl<IMenuRepository>()
+        : null;
     if (menuRepo == null) return;
 
     final allItems = await menuRepo.getAll();
@@ -187,7 +209,9 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
         return StatefulBuilder(
           builder: (ctx, setDialogState) {
             final filtered = allItems
-                .where((m) => m.title.toLowerCase().contains(query.toLowerCase()))
+                .where(
+                  (m) => m.title.toLowerCase().contains(query.toLowerCase()),
+                )
                 .toList();
 
             return AlertDialog(
@@ -211,18 +235,45 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
                         }
                       },
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
                         decoration: BoxDecoration(
-                          color: Theme.of(ctx).colorScheme.primaryContainer.withValues(alpha: 0.4),
+                          color: Theme.of(
+                            ctx,
+                          ).colorScheme.primaryContainer.withValues(alpha: 0.4),
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: Theme.of(ctx).colorScheme.primary.withValues(alpha: 0.4)),
+                          border: Border.all(
+                            color: Theme.of(
+                              ctx,
+                            ).colorScheme.primary.withValues(alpha: 0.4),
+                          ),
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.calendar_today_outlined, size: 16, color: Theme.of(ctx).colorScheme.primary),
+                            Icon(
+                              Icons.calendar_today_outlined,
+                              size: 16,
+                              color: Theme.of(ctx).colorScheme.primary,
+                            ),
                             const SizedBox(width: 8),
-                            Text('Delivery Date: ', style: TextStyle(fontSize: 12, color: Theme.of(ctx).colorScheme.onSurfaceVariant)),
-                            Text(_formatDate(chosenDate), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                            Text(
+                              'Delivery Date: ',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Theme.of(
+                                  ctx,
+                                ).colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                            Text(
+                              _formatDate(chosenDate),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                              ),
+                            ),
                             const Spacer(),
                             const Icon(Icons.edit_calendar, size: 16),
                           ],
@@ -247,15 +298,28 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
                           ? const Center(child: Text('No items found'))
                           : ListView.separated(
                               itemCount: filtered.length,
-                              separatorBuilder: (_, _) => const Divider(height: 1),
+                              separatorBuilder: (_, _) =>
+                                  const Divider(height: 1),
                               itemBuilder: (ctx, i) {
                                 final m = filtered[i];
                                 return ListTile(
                                   dense: true,
-                                  title: Text(m.title, style: const TextStyle(fontWeight: FontWeight.bold)),
-                                  subtitle: Text('₹${m.price.toStringAsFixed(2)} / ${m.unit}'),
-                                  trailing: const Icon(Icons.add_circle_outline, color: Colors.green),
-                                  onTap: () => Navigator.of(ctx).pop((item: m, date: chosenDate)),
+                                  title: Text(
+                                    m.title,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  subtitle: Text(
+                                    '₹${m.price.toStringAsFixed(2)} / ${m.unit}',
+                                  ),
+                                  trailing: const Icon(
+                                    Icons.add_circle_outline,
+                                    color: Colors.green,
+                                  ),
+                                  onTap: () => Navigator.of(
+                                    ctx,
+                                  ).pop((item: m, date: chosenDate)),
                                 );
                               },
                             ),
@@ -305,7 +369,9 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
     }
 
     final updated = widget.order.copyWith(
-      customerName: _nameController.text.trim().isEmpty ? 'Customer' : _nameController.text.trim(),
+      customerName: _nameController.text.trim().isEmpty
+          ? 'Customer'
+          : _nameController.text.trim(),
       customerPhone: _phoneController.text.trim(),
       items: _items,
       discountType: _discountType,
@@ -344,11 +410,15 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
                       children: [
                         Text(
                           'Order Management',
-                          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         Text(
                           widget.order.id,
-                          style: theme.textTheme.bodySmall?.copyWith(color: cs.outline),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: cs.outline,
+                          ),
                         ),
                       ],
                     ),
@@ -398,7 +468,11 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
   }
 
   // ── Tab 1: Order Details ────────────────────────────────────────────────────
-  Widget _buildOrderDetailsTab(BuildContext context, ThemeData theme, ColorScheme cs) {
+  Widget _buildOrderDetailsTab(
+    BuildContext context,
+    ThemeData theme,
+    ColorScheme cs,
+  ) {
     return Column(
       children: [
         Expanded(
@@ -409,7 +483,10 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
               // ── Customer Details ──────────────────────────────────────
               Text(
                 'Customer & Status',
-                style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary),
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: cs.primary,
+                ),
               ),
               const SizedBox(height: 10),
               Row(
@@ -449,39 +526,77 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
                   // Overall status: derived from the delivery dates; picking a
                   // value here sets every date at once.
                   Expanded(
-                    child: InputDecorator(
-                      decoration: InputDecoration(
-                        labelText: context.l10n.orderOverallStatus,
-                        helperText: context.l10n.orderStatusPerDateHint,
-                        helperMaxLines: 2,
-                        prefixIcon: const Icon(Icons.info_outline, size: 20),
-                        border: const OutlineInputBorder(),
-                        isDense: true,
-                      ),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: DeliveryStatusChip(
-                          status: _overallStatus,
-                          onChanged: (s) => setState(() {
-                            _items = [for (final i in _items) i.copyWith(status: s)];
-                          }),
-                        ),
-                      ),
+                    child: Builder(
+                      builder: (context) {
+                        final selectedStatus = OrderStatus.all.firstWhere(
+                          (s) =>
+                              s.toLowerCase() ==
+                              _overallStatus.toLowerCase().trim(),
+                          orElse: () => OrderStatus.placed,
+                        );
+                        return DropdownButtonFormField<String>(
+                          key: ValueKey(selectedStatus),
+                          initialValue: selectedStatus,
+                          isExpanded: true,
+                          decoration: InputDecoration(
+                            labelText: context.l10n.orderOverallStatus,
+                            helperText: context.l10n.orderStatusPerDateHint,
+                            helperMaxLines: 2,
+                            prefixIcon: const Icon(
+                              Icons.info_outline,
+                              size: 20,
+                            ),
+                            border: const OutlineInputBorder(),
+                            isDense: true,
+                          ),
+                          items: [
+                            for (final s in OrderStatus.all)
+                              DropdownMenuItem<String>(
+                                value: s,
+                                child: Text(
+                                  orderStatusLabel(context.l10n, s),
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: orderStatusColor(cs, s),
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                          ],
+                          onChanged: (s) {
+                            if (s == null) return;
+                            setState(() {
+                              _items = [
+                                for (final i in _items) i.copyWith(status: s),
+                              ];
+                            });
+                          },
+                        );
+                      },
                     ),
                   ),
                   const SizedBox(width: 12),
                   // Order Date & Delivery Date Summary Info
                   Expanded(
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
                       decoration: BoxDecoration(
-                        color: cs.surfaceContainerHighest.withValues(alpha: 0.4),
+                        color: cs.surfaceContainerHighest.withValues(
+                          alpha: 0.4,
+                        ),
                         borderRadius: BorderRadius.circular(4),
                         border: Border.all(color: cs.outlineVariant),
                       ),
                       child: Row(
                         children: [
-                          Icon(Icons.calendar_month_outlined, size: 20, color: cs.primary),
+                          Icon(
+                            Icons.calendar_month_outlined,
+                            size: 20,
+                            color: cs.primary,
+                          ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Column(
@@ -489,11 +604,17 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
                               children: [
                                 Text(
                                   'Order Created',
-                                  style: TextStyle(fontSize: 11, color: cs.outline),
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: cs.outline,
+                                  ),
                                 ),
                                 Text(
                                   _formatDate(widget.order.orderDate),
-                                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ],
                             ),
@@ -512,7 +633,10 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
                 children: [
                   Text(
                     'Items in Order (${_items.length})',
-                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: cs.primary,
+                    ),
                   ),
                   TextButton.icon(
                     onPressed: _showAddItemDialog,
@@ -526,21 +650,28 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
               OrderLinesEditor(
                 lines: _items,
                 showStatus: true,
-                onChanged: (lines) => setState(() => _items = OrderModel.sortLines(lines)),
+                onChanged: (lines) =>
+                    setState(() => _items = OrderModel.sortLines(lines)),
               ),
               const SizedBox(height: 24),
 
               // ── Discount Section ───────────────────────────────────────
               Text(
                 'Discount & Bill Calculation',
-                style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary),
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: cs.primary,
+                ),
               ),
               const SizedBox(height: 10),
 
               // Discount Type Segmented / Choice Chips
               Row(
                 children: [
-                  const Text('Discount Type: ', style: TextStyle(fontWeight: FontWeight.w600)),
+                  const Text(
+                    'Discount Type: ',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
                   const SizedBox(width: 8),
                   Wrap(
                     spacing: 8,
@@ -591,7 +722,9 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
               if (_discountType != null) ...[
                 TextField(
                   controller: _discountController,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
                   ],
@@ -600,7 +733,9 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
                         ? 'Discount Percentage (0 < % < 100)'
                         : 'Flat Discount Amount in ₹ (0 < ₹ < ${_subtotal.toStringAsFixed(2)})',
                     prefixIcon: Icon(
-                      _discountType == DiscountType.percentage ? Icons.percent : Icons.currency_rupee,
+                      _discountType == DiscountType.percentage
+                          ? Icons.percent
+                          : Icons.currency_rupee,
                       size: 18,
                     ),
                     errorText: _discountError,
@@ -620,15 +755,23 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
                 decoration: BoxDecoration(
                   color: cs.surfaceContainerHighest.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.6)),
+                  border: Border.all(
+                    color: cs.outlineVariant.withValues(alpha: 0.6),
+                  ),
                 ),
                 child: Column(
                   children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Subtotal', style: TextStyle(color: cs.onSurfaceVariant)),
-                        Text('₹${_subtotal.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                        Text(
+                          'Subtotal',
+                          style: TextStyle(color: cs.onSurfaceVariant),
+                        ),
+                        Text(
+                          '₹${_subtotal.toStringAsFixed(2)}',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ],
                     ),
                     if (_discountType != null && _calculatedDiscount > 0) ...[
@@ -640,11 +783,17 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
                             _discountType == DiscountType.percentage
                                 ? 'Discount ($_discountAmount%)'
                                 : 'Discount (Flat)',
-                            style: const TextStyle(color: Colors.green, fontWeight: FontWeight.w600),
+                            style: const TextStyle(
+                              color: Colors.green,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                           Text(
                             '-₹${_calculatedDiscount.toStringAsFixed(2)}',
-                            style: const TextStyle(color: Colors.green, fontWeight: FontWeight.bold),
+                            style: const TextStyle(
+                              color: Colors.green,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ],
                       ),
@@ -655,7 +804,9 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
                       children: [
                         Text(
                           'Grand Total',
-                          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         Text(
                           '₹${_finalTotal.toStringAsFixed(2)}',
@@ -706,7 +857,11 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
   }
 
   // ── Tab 2: Payment Details (New) ────────────────────────────────────────────
-  Widget _buildPaymentDetailsTab(BuildContext context, ThemeData theme, ColorScheme cs) {
+  Widget _buildPaymentDetailsTab(
+    BuildContext context,
+    ThemeData theme,
+    ColorScheme cs,
+  ) {
     final orderPayments = ref.watch(orderPaymentsProvider(widget.order.id));
 
     final billTotal = _subtotal;
@@ -727,7 +882,10 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
         // ── Top Indicators ──────────────────────────────────────────────────
         Text(
           'Payment Summary Indicators',
-          style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary),
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: cs.primary,
+          ),
         ),
         const SizedBox(height: 10),
 
@@ -789,10 +947,12 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: indicatorCards
-                      .map((card) => Padding(
-                            padding: const EdgeInsets.only(right: 10),
-                            child: SizedBox(width: 150, child: card),
-                          ))
+                      .map(
+                        (card) => Padding(
+                          padding: const EdgeInsets.only(right: 10),
+                          child: SizedBox(width: 150, child: card),
+                        ),
+                      )
                       .toList(),
                 ),
               );
@@ -802,10 +962,12 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
               spacing: 10,
               runSpacing: 10,
               children: indicatorCards
-                  .map((card) => SizedBox(
-                        width: (constraints.maxWidth - 40) / 5,
-                        child: card,
-                      ))
+                  .map(
+                    (card) => SizedBox(
+                      width: (constraints.maxWidth - 40) / 5,
+                      child: card,
+                    ),
+                  )
                   .toList(),
             );
           },
@@ -821,7 +983,10 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
               children: [
                 Text(
                   'Payment Activity Records (${orderPayments.length})',
-                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: cs.primary,
+                  ),
                 ),
                 Text(
                   'Chronological payment & refund history for ${widget.order.id}',
@@ -842,7 +1007,9 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
                   orderId: widget.order.id,
                   customerName: _nameController.text.trim(),
                   suggestedAmount: netPayable > 0 ? netPayable : null,
-                  defaultType: netPayable < -0.009 ? PaymentType.debit : PaymentType.credit,
+                  defaultType: netPayable < -0.009
+                      ? PaymentType.debit
+                      : PaymentType.credit,
                 );
               },
             ),
@@ -857,7 +1024,9 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
             decoration: BoxDecoration(
               color: cs.surfaceContainerHighest.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.5)),
+              border: Border.all(
+                color: cs.outlineVariant.withValues(alpha: 0.5),
+              ),
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -882,7 +1051,9 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
             decoration: BoxDecoration(
               color: cs.surface,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7)),
+              border: Border.all(
+                color: cs.outlineVariant.withValues(alpha: 0.7),
+              ),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.04),
@@ -897,119 +1068,187 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
               // flexible columns share the extra space.
               child: LayoutBuilder(
                 builder: (context, constraints) => SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minWidth: constraints.maxWidth > 680 ? constraints.maxWidth : 680,
-                  ),
-                  child: DataTable(
-                    dataRowMinHeight: 52,
-                    dataRowMaxHeight: 58,
-                    headingRowColor: WidgetStateProperty.all(
-                      cs.surfaceContainerHighest.withValues(alpha: 0.6),
+                  scrollDirection: Axis.horizontal,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minWidth: constraints.maxWidth > 680
+                          ? constraints.maxWidth
+                          : 680,
                     ),
-                    columns: const [
-                      DataColumn(columnWidth: IntrinsicColumnWidth(flex: 1), label: Text('Date & Time', style: TextStyle(fontWeight: FontWeight.bold))),
-                      DataColumn(columnWidth: IntrinsicColumnWidth(flex: 1), label: Text('Credit / Debit', style: TextStyle(fontWeight: FontWeight.bold))),
-                      DataColumn(columnWidth: IntrinsicColumnWidth(flex: 1), label: Text('Mode', style: TextStyle(fontWeight: FontWeight.bold))),
-                      DataColumn(columnWidth: IntrinsicColumnWidth(flex: 1), label: Text('Reason / Note', style: TextStyle(fontWeight: FontWeight.bold))),
-                      DataColumn(columnWidth: IntrinsicColumnWidth(flex: 1), label: Text('Reference', style: TextStyle(fontWeight: FontWeight.bold))),
-                      DataColumn(columnWidth: IntrinsicColumnWidth(flex: 1), label: Text('Action', style: TextStyle(fontWeight: FontWeight.bold))),
-                    ],
-                    rows: orderPayments.map((p) {
-                      final isCredit = p.isCredit;
-                      final typeColor = isCredit ? Colors.green.shade700 : Colors.red.shade700;
-                      final sign = isCredit ? '+' : '-';
-                      final amountStr = p.amount % 1 == 0
-                          ? p.amount.toInt().toString()
-                          : p.amount.toStringAsFixed(2);
-
-                      return DataRow(
-                        cells: [
-                          // Date & Time in different lines
-                          DataCell(
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 4),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    _formatDateOnly(p.createdAt),
-                                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    _formatTimeOnly(p.createdAt),
-                                    style: TextStyle(fontSize: 11, color: cs.outline),
-                                  ),
-                                ],
-                              ),
-                            ),
+                    child: DataTable(
+                      dataRowMinHeight: 52,
+                      dataRowMaxHeight: 58,
+                      headingRowColor: WidgetStateProperty.all(
+                        cs.surfaceContainerHighest.withValues(alpha: 0.6),
+                      ),
+                      columns: const [
+                        DataColumn(
+                          columnWidth: IntrinsicColumnWidth(flex: 1),
+                          label: Text(
+                            'Date & Time',
+                            style: TextStyle(fontWeight: FontWeight.bold),
                           ),
-                          // Merged Credit / Debit column: "+ 120" in green or "- 50" in red
-                          DataCell(
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: typeColor.withValues(alpha: 0.12),
-                                borderRadius: BorderRadius.circular(6),
-                                border: Border.all(color: typeColor.withValues(alpha: 0.3)),
-                              ),
-                              child: Text(
-                                '$sign $amountStr',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 13,
-                                  color: typeColor,
+                        ),
+                        DataColumn(
+                          columnWidth: IntrinsicColumnWidth(flex: 1),
+                          label: Text(
+                            'Credit / Debit',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        DataColumn(
+                          columnWidth: IntrinsicColumnWidth(flex: 1),
+                          label: Text(
+                            'Mode',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        DataColumn(
+                          columnWidth: IntrinsicColumnWidth(flex: 1),
+                          label: Text(
+                            'Reason / Note',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        DataColumn(
+                          columnWidth: IntrinsicColumnWidth(flex: 1),
+                          label: Text(
+                            'Reference',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        DataColumn(
+                          columnWidth: IntrinsicColumnWidth(flex: 1),
+                          label: Text(
+                            'Action',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                      ],
+                      rows: orderPayments.map((p) {
+                        final isCredit = p.isCredit;
+                        final typeColor = isCredit
+                            ? Colors.green.shade700
+                            : Colors.red.shade700;
+                        final sign = isCredit ? '+' : '-';
+                        final amountStr = p.amount % 1 == 0
+                            ? p.amount.toInt().toString()
+                            : p.amount.toStringAsFixed(2);
+
+                        return DataRow(
+                          cells: [
+                            // Date & Time in different lines
+                            DataCell(
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 4,
+                                ),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      _formatDateOnly(p.createdAt),
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      _formatTimeOnly(p.createdAt),
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        color: cs.outline,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
-                          ),
-                          DataCell(
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(
-                                color: cs.surfaceContainerHighest,
-                                borderRadius: BorderRadius.circular(4),
+                            // Merged Credit / Debit column: "+ 120" in green or "- 50" in red
+                            DataCell(
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: typeColor.withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(6),
+                                  border: Border.all(
+                                    color: typeColor.withValues(alpha: 0.3),
+                                  ),
+                                ),
+                                child: Text(
+                                  '$sign $amountStr',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 13,
+                                    color: typeColor,
+                                  ),
+                                ),
                               ),
-                              child: Text(
-                                p.paymentMode,
-                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w500),
+                            ),
+                            DataCell(
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: cs.surfaceContainerHighest,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Text(
+                                  p.paymentMode,
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                          DataCell(
-                            ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 180),
-                              child: Text(
-                                p.note.isNotEmpty ? p.note : '—',
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 12),
+                            DataCell(
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 180,
+                                ),
+                                child: Text(
+                                  p.note.isNotEmpty ? p.note : '—',
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(fontSize: 12),
+                                ),
                               ),
                             ),
-                          ),
-                          DataCell(
-                            Text(
-                              p.referenceNumber ?? '—',
-                              style: TextStyle(fontSize: 11, color: cs.outline),
+                            DataCell(
+                              Text(
+                                p.referenceNumber ?? '—',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: cs.outline,
+                                ),
+                              ),
                             ),
-                          ),
-                          DataCell(
-                            IconButton(
-                              icon: Icon(Icons.delete_outline, size: 18, color: cs.outline),
-                              tooltip: 'Delete Entry',
-                              onPressed: () {
-                                _confirmDeletePayment(context, p);
-                              },
+                            DataCell(
+                              IconButton(
+                                icon: Icon(
+                                  Icons.delete_outline,
+                                  size: 18,
+                                  color: cs.outline,
+                                ),
+                                tooltip: 'Delete Entry',
+                                onPressed: () {
+                                  _confirmDeletePayment(context, p);
+                                },
+                              ),
                             ),
-                          ),
-                        ],
-                      );
-                    }).toList(),
+                          ],
+                        );
+                      }).toList(),
+                    ),
                   ),
                 ),
-              ),
               ),
             ),
           ),
@@ -1031,7 +1270,9 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
             child: const Text('Cancel'),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
             onPressed: () {
               ref.read(ledgerViewModelProvider.notifier).deletePayment(p.id);
               Navigator.of(ctx).pop();
@@ -1060,7 +1301,9 @@ class _OrderEditViewState extends ConsumerState<OrderEditView>
             : cs.surfaceContainerHighest.withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: isHighlight ? color.withValues(alpha: 0.5) : cs.outlineVariant.withValues(alpha: 0.7),
+          color: isHighlight
+              ? color.withValues(alpha: 0.5)
+              : cs.outlineVariant.withValues(alpha: 0.7),
           width: isHighlight ? 1.5 : 1,
         ),
         boxShadow: [

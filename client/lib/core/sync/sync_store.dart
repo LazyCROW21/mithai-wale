@@ -231,23 +231,34 @@ class SyncStore {
   }
 
   /// Stock change as a delta so devices never overwrite each other's counts.
-  Future<void> enqueueAdjust(String collection, String id, num delta) async {
+  Future<void> enqueueAdjust(String collection, String id, num delta, {String? reason}) async {
     final create = _findPending(collection, id, 'create');
     if (create != null) {
       final op = create.$2;
       final doc = Map<String, dynamic>.from(op['doc'] as Map);
       doc['quantity'] = ((doc['quantity'] as num?) ?? 0) + delta;
+      if (reason != null && reason.isNotEmpty) {
+        doc['lastAdjustReason'] = reason;
+      }
       await _outbox.put(create.$1, {...op, 'doc': doc});
       return;
     }
-    final adjust = _findPending(collection, id, 'adjust');
-    if (adjust != null) {
-      final op = adjust.$2;
-      await _outbox.put(adjust.$1, {...op, 'delta': (op['delta'] as num) + delta});
-      onEnqueue?.call();
-      return;
+    if (reason == null || reason.isEmpty) {
+      final adjust = _findPending(collection, id, 'adjust');
+      if (adjust != null && (adjust.$2['reason'] == null || '${adjust.$2['reason']}'.isEmpty)) {
+        final op = adjust.$2;
+        await _outbox.put(adjust.$1, {...op, 'delta': (op['delta'] as num) + delta});
+        onEnqueue?.call();
+        return;
+      }
     }
-    await _add({'collection': collection, 'op': 'adjust', 'id': id, 'delta': delta});
+    await _add({
+      'collection': collection,
+      'op': 'adjust',
+      'id': id,
+      'delta': delta,
+      if (reason != null && reason.isNotEmpty) 'reason': reason,
+    });
   }
 
   // ── Applying server data ──────────────────────────────────────────────────

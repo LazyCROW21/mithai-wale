@@ -1477,6 +1477,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark Available'**
   String get menuMarkAvailable;
+
+  /// No description provided for @inventorySelectMenuItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Select menu item'**
+  String get inventorySelectMenuItem;
+
+  /// No description provided for @inventoryNoMenuItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No menu items available. Add items in Menu first.'**
+  String get inventoryNoMenuItems;
+
+  /// No description provided for @inventoryAllMenuAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'All menu items are already in this shop\'s inventory.'**
+  String get inventoryAllMenuAdded;
+
+  /// No description provided for @inventoryReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for change'**
+  String get inventoryReason;
+
+  /// No description provided for @inventoryReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Restock, Wastage, Correction'**
+  String get inventoryReasonHint;
+
+  /// No description provided for @inventoryReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a reason'**
+  String get inventoryReasonRequired;
+
+  /// No description provided for @inventoryReasonRestock.
+  ///
+  /// In en, this message translates to:
+  /// **'Restock'**
+  String get inventoryReasonRestock;
+
+  /// No description provided for @inventoryReasonWastage.
+  ///
+  /// In en, this message translates to:
+  /// **'Wastage'**
+  String get inventoryReasonWastage;
+
+  /// No description provided for @inventoryReasonCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction'**
+  String get inventoryReasonCorrection;
+
+  /// No description provided for @inventoryReasonProduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Production'**
+  String get inventoryReasonProduction;
+
+  /// No description provided for @inventoryLastReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Last reason: {reason}'**
+  String inventoryLastReason(String reason);
+
+  /// No description provided for @inventorySmartManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Stock Manage'**
+  String get inventorySmartManage;
+
+  /// No description provided for @inventorySmartManageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review sales items by order and deduct from stock'**
+  String get inventorySmartManageSubtitle;
+
+  /// No description provided for @inventoryDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get inventoryDateRange;
+
+  /// No description provided for @inventoryToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get inventoryToday;
+
+  /// No description provided for @inventoryNoSalesInRange.
+  ///
+  /// In en, this message translates to:
+  /// **'No sales items found for the selected date range.'**
+  String get inventoryNoSalesInRange;
+
+  /// No description provided for @inventoryOrderHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {id}'**
+  String inventoryOrderHeader(String id);
+
+  /// No description provided for @inventoryItemColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get inventoryItemColumn;
+
+  /// No description provided for @inventoryUnitColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get inventoryUnitColumn;
+
+  /// No description provided for @inventoryQtyColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get inventoryQtyColumn;
+
+  /// No description provided for @inventoryStockColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'In Stock'**
+  String get inventoryStockColumn;
+
+  /// No description provided for @inventoryNotInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in inventory'**
+  String get inventoryNotInStock;
+
+  /// No description provided for @inventoryApplyStockChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Stock Changes'**
+  String get inventoryApplyStockChanges;
+
+  /// No description provided for @inventoryUpdateOrderQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Also update order quantities if edited'**
+  String get inventoryUpdateOrderQty;
+
+  /// No description provided for @inventorySmartSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated stock for {count} item(s)'**
+  String inventorySmartSuccess(int count);
+
+  /// No description provided for @inventoryInsufficientStockFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient stock for {name}'**
+  String inventoryInsufficientStockFor(String name);
+
+  /// No description provided for @inventoryDefaultSalesReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales deduction ({range})'**
+  String inventoryDefaultSalesReason(String range);
+
+  /// Audit log feature label for orders
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get auditFeatureOrder;
+
+  /// Audit log feature label for payment ledger
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Ledger'**
+  String get auditFeaturePaymentLedger;
+
+  /// Audit log feature label for menu items
+  ///
+  /// In en, this message translates to:
+  /// **'Menu Items'**
+  String get auditFeatureMenuItem;
+
+  /// Audit log feature label for inventory
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get auditFeatureInventory;
+
+  /// Audit log action label for create
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get auditActionCreate;
+
+  /// Audit log action label for update
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get auditActionUpdate;
+
+  /// Audit log action label for delete
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get auditActionDelete;
+
+  /// Audit log action label for stock adjustment
+  ///
+  /// In en, this message translates to:
+  /// **'Adjusted'**
+  String get auditActionAdjust;
+
+  /// Search input placeholder on the audit log screen
+  ///
+  /// In en, this message translates to:
+  /// **'Search by summary, record, or actor...'**
+  String get auditSearchHint;
+
+  /// Label for feature filter dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Feature'**
+  String get auditFilterFeature;
+
+  /// Option to show all audited features
+  ///
+  /// In en, this message translates to:
+  /// **'All features'**
+  String get auditFilterAllFeatures;
+
+  /// Label for actor filter dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Actor'**
+  String get auditFilterActor;
+
+  /// Option to show all actors
+  ///
+  /// In en, this message translates to:
+  /// **'All actors'**
+  String get auditFilterAllActors;
+
+  /// Label for date and time range filter button
+  ///
+  /// In en, this message translates to:
+  /// **'Date & Time'**
+  String get auditFilterDateTime;
+
+  /// Button to reset all audit log filters
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get auditFilterClear;
+
+  /// Start date and time label
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get auditFilterFrom;
+
+  /// End date and time label
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get auditFilterTo;
+
+  /// Apply filter button label
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get auditFilterApply;
+
+  /// Empty state title when no audit logs match
+  ///
+  /// In en, this message translates to:
+  /// **'No audit logs found'**
+  String get auditEmptyTitle;
+
+  /// Empty state body when no audit logs match
+  ///
+  /// In en, this message translates to:
+  /// **'Try adjusting your search or filter criteria.'**
+  String get auditEmptyBody;
+
+  /// Count of displayed vs total audit logs
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total} logs'**
+  String auditResultsCount(int shown, int total);
+
+  /// Button to load the next page of audit logs
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get auditLoadMore;
+
+  /// Title of the audit log detail dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Audit Log Details'**
+  String get auditDetailsTitle;
+
+  /// Feature field label in audit detail view
+  ///
+  /// In en, this message translates to:
+  /// **'Feature'**
+  String get auditFieldFeature;
+
+  /// Action field label in audit detail view
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get auditFieldAction;
+
+  /// Actor field label in audit detail view
+  ///
+  /// In en, this message translates to:
+  /// **'Actor'**
+  String get auditFieldActor;
+
+  /// Record/entity field label in audit detail view
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get auditFieldEntity;
+
+  /// Timestamp field label in audit detail view
+  ///
+  /// In en, this message translates to:
+  /// **'Date & Time'**
+  String get auditFieldTimestamp;
+
+  /// Summary field label in audit detail view
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get auditFieldSummary;
+
+  /// Structured details field label in audit detail view
+  ///
+  /// In en, this message translates to:
+  /// **'Change Details'**
+  String get auditFieldDetails;
+
+  /// Device ID field label in audit detail view
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get auditFieldDevice;
+
+  /// Button label to pick a date
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get auditSelectDate;
+
+  /// Button label to pick a time
+  ///
+  /// In en, this message translates to:
+  /// **'Select time'**
+  String get auditSelectTime;
 }
 
 class _AppLocalizationsDelegate

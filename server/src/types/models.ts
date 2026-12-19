@@ -118,10 +118,24 @@ export interface ShopMenuItem extends TenantDoc {
 
 export interface InventoryItem extends TenantDoc {
   shopId: string;
-  name: string;
+  menuItemId: string;
   unit: string;
   quantity: number;
   lowStockThreshold: number;
+  lastAdjustReason?: string | null;
+}
+
+export interface InventoryLog extends Base {
+  tenantId: string;
+  shopId: string;
+  inventoryItemId: string;
+  menuItemId: string;
+  delta: number;
+  previousQuantity: number;
+  newQuantity: number;
+  reason: string;
+  userId: string;
+  deviceId?: string | null;
 }
 
 export interface OrderItem {
@@ -159,9 +173,27 @@ export interface Payment extends TenantDoc {
   referenceNumber?: string | null;
 }
 
+export type AuditFeature = "order" | "payment_ledger" | "menu_item" | "inventory";
+export type AuditAction = "create" | "update" | "delete" | "adjust";
+
+export interface AuditLog extends Base {
+  tenantId: string;
+  shopId?: string | null;
+  feature: AuditFeature;
+  action: AuditAction;
+  entityId: string;
+  entityLabel?: string | null;
+  actorId: string;
+  actorName: string;
+  actorRole: Role;
+  deviceId?: string | null;
+  summary: string;
+  details?: Record<string, unknown> | null;
+}
+
 /** Principal attached to a request after authentication. */
 export type Principal =
   | { kind: "admin"; id: string }
-  | { kind: "user"; id: string; tenantId: string; role: Role; shopIds: string[]; allShops: boolean };
+  | { kind: "user"; id: string; tenantId: string; name: string; role: Role; shopIds: string[]; allShops: boolean };
 
 export type AppEnv = { Variables: { principal: Principal } };

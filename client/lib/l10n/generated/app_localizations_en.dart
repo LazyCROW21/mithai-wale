@@ -796,4 +796,201 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get menuMarkAvailable => 'Mark Available';
+
+  @override
+  String get inventorySelectMenuItem => 'Select menu item';
+
+  @override
+  String get inventoryNoMenuItems =>
+      'No menu items available. Add items in Menu first.';
+
+  @override
+  String get inventoryAllMenuAdded =>
+      'All menu items are already in this shop\'s inventory.';
+
+  @override
+  String get inventoryReason => 'Reason for change';
+
+  @override
+  String get inventoryReasonHint => 'e.g., Restock, Wastage, Correction';
+
+  @override
+  String get inventoryReasonRequired => 'Please enter a reason';
+
+  @override
+  String get inventoryReasonRestock => 'Restock';
+
+  @override
+  String get inventoryReasonWastage => 'Wastage';
+
+  @override
+  String get inventoryReasonCorrection => 'Correction';
+
+  @override
+  String get inventoryReasonProduction => 'Production';
+
+  @override
+  String inventoryLastReason(String reason) {
+    return 'Last reason: $reason';
+  }
+
+  @override
+  String get inventorySmartManage => 'Smart Stock Manage';
+
+  @override
+  String get inventorySmartManageSubtitle =>
+      'Review sales items by order and deduct from stock';
+
+  @override
+  String get inventoryDateRange => 'Date range';
+
+  @override
+  String get inventoryToday => 'Today';
+
+  @override
+  String get inventoryNoSalesInRange =>
+      'No sales items found for the selected date range.';
+
+  @override
+  String inventoryOrderHeader(String id) {
+    return 'Order $id';
+  }
+
+  @override
+  String get inventoryItemColumn => 'Item';
+
+  @override
+  String get inventoryUnitColumn => 'Unit';
+
+  @override
+  String get inventoryQtyColumn => 'Qty';
+
+  @override
+  String get inventoryStockColumn => 'In Stock';
+
+  @override
+  String get inventoryNotInStock => 'Not in inventory';
+
+  @override
+  String get inventoryApplyStockChanges => 'Apply Stock Changes';
+
+  @override
+  String get inventoryUpdateOrderQty =>
+      'Also update order quantities if edited';
+
+  @override
+  String inventorySmartSuccess(int count) {
+    return 'Updated stock for $count item(s)';
+  }
+
+  @override
+  String inventoryInsufficientStockFor(String name) {
+    return 'Insufficient stock for $name';
+  }
+
+  @override
+  String inventoryDefaultSalesReason(String range) {
+    return 'Sales deduction ($range)';
+  }
+
+  @override
+  String get auditFeatureOrder => 'Order';
+
+  @override
+  String get auditFeaturePaymentLedger => 'Payment Ledger';
+
+  @override
+  String get auditFeatureMenuItem => 'Menu Items';
+
+  @override
+  String get auditFeatureInventory => 'Inventory';
+
+  @override
+  String get auditActionCreate => 'Created';
+
+  @override
+  String get auditActionUpdate => 'Updated';
+
+  @override
+  String get auditActionDelete => 'Deleted';
+
+  @override
+  String get auditActionAdjust => 'Adjusted';
+
+  @override
+  String get auditSearchHint => 'Search by summary, record, or actor...';
+
+  @override
+  String get auditFilterFeature => 'Feature';
+
+  @override
+  String get auditFilterAllFeatures => 'All features';
+
+  @override
+  String get auditFilterActor => 'Actor';
+
+  @override
+  String get auditFilterAllActors => 'All actors';
+
+  @override
+  String get auditFilterDateTime => 'Date & Time';
+
+  @override
+  String get auditFilterClear => 'Clear filters';
+
+  @override
+  String get auditFilterFrom => 'From';
+
+  @override
+  String get auditFilterTo => 'To';
+
+  @override
+  String get auditFilterApply => 'Apply';
+
+  @override
+  String get auditEmptyTitle => 'No audit logs found';
+
+  @override
+  String get auditEmptyBody => 'Try adjusting your search or filter criteria.';
+
+  @override
+  String auditResultsCount(int shown, int total) {
+    return '$shown of $total logs';
+  }
+
+  @override
+  String get auditLoadMore => 'Load more';
+
+  @override
+  String get auditDetailsTitle => 'Audit Log Details';
+
+  @override
+  String get auditFieldFeature => 'Feature';
+
+  @override
+  String get auditFieldAction => 'Action';
+
+  @override
+  String get auditFieldActor => 'Actor';
+
+  @override
+  String get auditFieldEntity => 'Record';
+
+  @override
+  String get auditFieldTimestamp => 'Date & Time';
+
+  @override
+  String get auditFieldSummary => 'Summary';
+
+  @override
+  String get auditFieldDetails => 'Change Details';
+
+  @override
+  String get auditFieldDevice => 'Device';
+
+  @override
+  String get auditSelectDate => 'Select date';
+
+  @override
+  String get auditSelectTime => 'Select time';
 }

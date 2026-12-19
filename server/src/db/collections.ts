@@ -13,8 +13,10 @@ export const Collections = {
   menuItems: "menu_items",
   shopMenuItems: "shop_menu_items",
   inventoryItems: "inventory_items",
+  inventoryLogs: "inventory_logs",
   orders: "orders",
   payments: "payments",
+  auditLogs: "audit_logs",
 } as const;
 
 /**

@@ -20,8 +20,12 @@ export async function ensureIndexes(): Promise<void> {
       { tenantId: 1, shopId: 1, menuItemId: 1 },
       { unique: true },
     ),
-    collection(C.inventoryItems).createIndex({ tenantId: 1, shopId: 1, name: 1 }),
+    collection(C.inventoryItems).createIndex({ tenantId: 1, shopId: 1, menuItemId: 1 }),
+    collection(C.inventoryLogs).createIndex({ tenantId: 1, shopId: 1, inventoryItemId: 1, createdAt: -1 }),
     collection(C.orders).createIndex({ tenantId: 1, shopId: 1, orderDate: -1 }),
     collection(C.payments).createIndex({ tenantId: 1, shopId: 1, createdAt: -1 }),
+    collection(C.auditLogs).createIndex({ tenantId: 1, createdAt: -1 }),
+    collection(C.auditLogs).createIndex({ tenantId: 1, feature: 1, createdAt: -1 }),
+    collection(C.auditLogs).createIndex({ tenantId: 1, actorId: 1, createdAt: -1 }),
   ]);
 }

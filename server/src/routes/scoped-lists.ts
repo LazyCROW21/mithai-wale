@@ -24,6 +24,6 @@ function scopedList(name: string, permission: Permission, sort: Record<string, 1
   });
 }
 
-export const inventoryListRouter = scopedList(Collections.inventoryItems, "inventory", { name: 1 });
+export const inventoryListRouter = scopedList(Collections.inventoryItems, "inventory", { menuItemId: 1 });
 export const ordersListRouter = scopedList(Collections.orders, "orders", { orderDate: -1 });
 export const paymentsListRouter = scopedList(Collections.payments, "ledger", { createdAt: -1 });

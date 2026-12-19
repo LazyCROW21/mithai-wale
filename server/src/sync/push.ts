@@ -3,7 +3,8 @@ import type { Document } from "mongodb";
 import { collection } from "../db/mongo";
 import { Collections } from "../db/collections";
 import { isDuplicateKey } from "../lib/errors";
-import type { Principal, Shop } from "../types/models";
+import { auditCollectionChange } from "../lib/audit";
+import type { InventoryLog, Principal, Shop } from "../types/models";
 import { specByName, type SyncSpec } from "./registry";
 
 export const MAX_PUSH_OPS = 100;
@@ -29,7 +30,7 @@ const opSchema = z.discriminatedUnion("op", [
   z.object({ ...base, op: z.literal("create"), shopId: z.string().optional(), doc: z.record(z.string(), z.unknown()) }),
   z.object({ ...base, op: z.literal("update"), baseUpdatedAt: z.coerce.date().optional(), patch: z.record(z.string(), z.unknown()) }),
   z.object({ ...base, op: z.literal("delete"), baseUpdatedAt: z.coerce.date().optional() }),
-  z.object({ ...base, op: z.literal("adjust"), delta: z.number() }),
+  z.object({ ...base, op: z.literal("adjust"), delta: z.number(), reason: z.string().max(500).optional() }),
 ]);
 type SyncOp = z.infer<typeof opSchema>;
 
@@ -170,6 +171,32 @@ async function applyCreate(
   };
   try {
     await col.insertOne(record);
+    if (spec.collection === Collections.inventoryItems && typeof record.quantity === "number" && record.quantity > 0) {
+      await collection<InventoryLog>(Collections.inventoryLogs).insertOne({
+        _id: crypto.randomUUID(),
+        tenantId: p.tenantId,
+        shopId: shopId!,
+        inventoryItemId: op.id,
+        menuItemId: String(record.menuItemId ?? ""),
+        delta: record.quantity,
+        previousQuantity: 0,
+        newQuantity: record.quantity,
+        reason: String(record.lastAdjustReason ?? "Initial stock"),
+        userId: p.id,
+        deviceId,
+        createdAt: now,
+      });
+    }
+    await auditCollectionChange({
+      principal: p,
+      collectionName: spec.collection,
+      action: "create",
+      entityId: op.id,
+      shopId,
+      deviceId,
+      after: record,
+      createdAt: now,
+    });
   } catch (e) {
     if (!isDuplicateKey(e)) throw e;
     // Same id already exists: a retried create whose result was lost.
@@ -208,6 +235,19 @@ async function applyUpdate(
   );
   if (!updated) return reject(op.opId, op.id, "NOT_FOUND", "Record not found");
 
+  await auditCollectionChange({
+    principal: p,
+    collectionName: spec.collection,
+    action: "update",
+    entityId: op.id,
+    shopId: typeof updated.shopId === "string" ? updated.shopId : null,
+    deviceId,
+    before: current,
+    after: updated,
+    patchKeys: Object.keys(fields),
+    createdAt: now,
+  });
+
   // Field-level last-writer-wins: if someone else changed the record since the
   // device last saw it, the patch is still applied and the merged doc returned.
   const stale = op.baseUpdatedAt && current.updatedAt > op.baseUpdatedAt;
@@ -230,6 +270,16 @@ async function applyDelete(
 
   const now = new Date();
   await col.updateOne(filter, { $set: { deletedAt: now, updatedAt: now, updatedBy: { userId: p.id, deviceId } } });
+  await auditCollectionChange({
+    principal: p,
+    collectionName: spec.collection,
+    action: "delete",
+    entityId: op.id,
+    shopId: typeof current.shopId === "string" ? current.shopId : null,
+    deviceId,
+    before: current,
+    createdAt: now,
+  });
   return { opId: op.opId, status: "applied", id: op.id, updatedAt: now };
 }
 
@@ -242,12 +292,49 @@ async function applyAdjust(
   const col = collection<SyncRecord>(spec.collection);
   const filter = { _id: op.id, deletedAt: null, ...accessFilter(p, spec) };
   const now = new Date();
+  const setFields: Document = { updatedAt: now, updatedBy: { userId: p.id, deviceId } };
+  if (op.reason !== undefined) setFields.lastAdjustReason = op.reason;
   const updated = await col.findOneAndUpdate(
     { ...filter, ...(op.delta < 0 ? { quantity: { $gte: -op.delta } } : {}) },
-    { $inc: { quantity: op.delta }, $set: { updatedAt: now, updatedBy: { userId: p.id, deviceId } } },
+    { $inc: { quantity: op.delta }, $set: setFields },
     { returnDocument: "after" },
   );
-  if (updated) return { opId: op.opId, status: "applied", id: op.id, updatedAt: now, doc: toWire(updated) };
+  if (updated) {
+    if (spec.collection === Collections.inventoryItems) {
+      const newQty = Number(updated.quantity ?? 0);
+      await collection<InventoryLog>(Collections.inventoryLogs).insertOne({
+        _id: crypto.randomUUID(),
+        tenantId: p.tenantId,
+        shopId: String(updated.shopId ?? ""),
+        inventoryItemId: op.id,
+        menuItemId: String(updated.menuItemId ?? ""),
+        delta: op.delta,
+        previousQuantity: newQty - op.delta,
+        newQuantity: newQty,
+        reason: op.reason ?? "",
+        userId: p.id,
+        deviceId,
+        createdAt: now,
+      });
+    }
+    await auditCollectionChange({
+      principal: p,
+      collectionName: spec.collection,
+      action: "adjust",
+      entityId: op.id,
+      shopId: typeof updated.shopId === "string" ? updated.shopId : null,
+      deviceId,
+      after: updated,
+      adjust: {
+        delta: Number(op.delta),
+        previousQuantity: Number(updated.quantity ?? 0) - Number(op.delta),
+        newQuantity: Number(updated.quantity ?? 0),
+        reason: op.reason,
+      },
+      createdAt: now,
+    });
+    return { opId: op.opId, status: "applied", id: op.id, updatedAt: now, doc: toWire(updated) };
+  }
 
   const current = await col.findOne(filter);
   if (!current) return reject(op.opId, op.id, "NOT_FOUND", "Record not found");

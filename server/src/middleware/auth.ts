@@ -33,6 +33,7 @@ export const authenticate: MiddlewareHandler<AppEnv> = async (c, next) => {
       kind: "user",
       id: user._id,
       tenantId: user.tenantId,
+      name: user.name,
       role: user.role,
       shopIds: user.shopIds,
       allShops: user.role === "owner",

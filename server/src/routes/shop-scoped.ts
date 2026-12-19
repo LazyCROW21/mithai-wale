@@ -1,11 +1,13 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import { Collections } from "../db/collections";
+import { collection } from "../db/mongo";
 import { TenantRepo } from "../db/tenant-repo";
+import { auditCollectionChange } from "../lib/audit";
 import { notFound } from "../lib/errors";
 import { parseBody } from "../lib/validate";
 import { requireRole, userOf } from "../middleware/auth";
-import type { AppEnv, InventoryItem, MenuItem, ShopMenuItem } from "../types/models";
+import type { AppEnv, InventoryItem, InventoryLog, MenuItem, ShopMenuItem } from "../types/models";
 import { crudRouter } from "./crud";
 import { inventoryDoc } from "../sync/schemas";
 
@@ -23,21 +25,67 @@ const inventory = crudRouter<InventoryItem>({
   writeRoles: ["owner", "manager"],
   readRoles: ["owner", "manager"],
   scope: shopScope,
-  sort: { name: 1 },
+  sort: { menuItemId: 1 },
 }).post("/:id/adjust", requireRole("owner", "manager"), async (c) => {
-  const { delta } = await parseBody(c, z.object({ delta: z.number() }));
-  const repo = new TenantRepo<InventoryItem>(Collections.inventoryItems, userOf(c).tenantId, shopScope(c));
+  const { delta, reason } = await parseBody(
+    c,
+    z.object({ delta: z.number(), reason: z.string().max(500).optional() }),
+  );
+  const user = userOf(c);
+  const repo = new TenantRepo<InventoryItem>(Collections.inventoryItems, user.tenantId, shopScope(c));
   const id = c.req.param("id");
   // Reject adjustments that would take stock below zero.
   const res = await repo.updateOne(
     { _id: id, ...(delta < 0 ? { quantity: { $gte: -delta } } : {}) },
-    { $inc: { quantity: delta } },
+    { $inc: { quantity: delta }, ...(reason !== undefined ? { $set: { lastAdjustReason: reason } } : {}) },
   );
   if (res.matchedCount === 0) {
     if (!(await repo.get(id))) throw notFound("Inventory item");
     return c.json({ error: { message: "Insufficient stock" } }, 409);
   }
-  return c.json(await repo.get(id));
+  const updated = await repo.get(id);
+  if (updated) {
+    const now = new Date();
+    await collection<InventoryLog>(Collections.inventoryLogs).insertOne({
+      _id: crypto.randomUUID(),
+      tenantId: user.tenantId,
+      shopId: updated.shopId,
+      inventoryItemId: id,
+      menuItemId: updated.menuItemId,
+      delta,
+      previousQuantity: updated.quantity - delta,
+      newQuantity: updated.quantity,
+      reason: reason ?? "",
+      userId: user.id,
+      createdAt: now,
+    });
+    await auditCollectionChange({
+      principal: user,
+      collectionName: Collections.inventoryItems,
+      action: "adjust",
+      entityId: id,
+      shopId: updated.shopId,
+      after: updated as unknown as Record<string, unknown>,
+      adjust: {
+        delta,
+        previousQuantity: updated.quantity - delta,
+        newQuantity: updated.quantity,
+        reason,
+      },
+      createdAt: now,
+    });
+  }
+  return c.json(updated);
+}).get("/:id/logs", requireRole("owner", "manager"), async (c) => {
+  const user = userOf(c);
+  const shopId = c.req.param("shopId");
+  const id = c.req.param("id");
+  const logs = await collection<InventoryLog>(Collections.inventoryLogs)
+    .find({ tenantId: user.tenantId, shopId, inventoryItemId: id })
+    .sort({ createdAt: -1 })
+    .limit(50)
+    .toArray();
+  return c.json(logs);
 });
 
 /** Franchise catalog merged with this shop's overrides. */
@@ -65,6 +113,7 @@ const menu = new Hono<AppEnv>()
         throw notFound("Menu item");
       }
       const repo = new TenantRepo<ShopMenuItem>(Collections.shopMenuItems, tenantId, shopScope(c));
+      const before = await repo.findOne({ menuItemId });
       const set = { enabled: body.enabled, ...(body.price !== undefined ? { price: body.price } : {}) };
       await repo.updateOne(
         { menuItemId },
@@ -75,7 +124,21 @@ const menu = new Hono<AppEnv>()
         },
         true,
       );
-      return c.json(await repo.findOne({ menuItemId }));
+      const after = await repo.findOne({ menuItemId });
+      if (after) {
+        await auditCollectionChange({
+          principal: userOf(c),
+          collectionName: Collections.shopMenuItems,
+          action: before ? "update" : "create",
+          entityId: after._id,
+          shopId: after.shopId,
+          before: before as unknown as Record<string, unknown> | null,
+          after: after as unknown as Record<string, unknown>,
+          patchKeys: ["enabled", "price"],
+          createdAt: after.updatedAt,
+        });
+      }
+      return c.json(after);
     },
   );
 

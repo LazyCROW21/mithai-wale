@@ -3,6 +3,7 @@ import type { AppEnv } from "../types/models";
 import { authenticate, requireAdmin, requireRole, requireUser } from "../middleware/auth";
 import { adminAuthRouter, authRouter } from "./auth";
 import { adminTenantsRouter } from "./admin-tenants";
+import { auditRouter } from "./audit";
 import { categoriesRouter, menuItemsRouter } from "./catalog";
 import { healthRouter } from "./health";
 import { inventoryListRouter, ordersListRouter, paymentsListRouter } from "./scoped-lists";
@@ -44,4 +45,8 @@ export const apiRouter = new Hono<AppEnv>()
   .route("/payments", paymentsListRouter)
   // offline-first sync
   .use("/sync/*", authenticate, requireUser)
-  .route("/sync", syncRouter);
+  .route("/sync", syncRouter)
+  // franchise audit log (owner only)
+  .use("/audit/*", authenticate, requireRole("owner"))
+  .use("/audit", authenticate, requireRole("owner"))
+  .route("/audit", auditRouter);

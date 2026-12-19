@@ -539,5 +539,207 @@
   "printSetupSaved": "Print setup saved",
   "menuSearchItems": "Search menu items…",
   "menuMarkUnavailable": "Mark Unavailable",
-  "menuMarkAvailable": "Mark Available"
+  "menuMarkAvailable": "Mark Available",
+  "inventorySelectMenuItem": "Select menu item",
+  "inventoryNoMenuItems": "No menu items available. Add items in Menu first.",
+  "inventoryAllMenuAdded": "All menu items are already in this shop's inventory.",
+  "inventoryReason": "Reason for change",
+  "inventoryReasonHint": "e.g., Restock, Wastage, Correction",
+  "inventoryReasonRequired": "Please enter a reason",
+  "inventoryReasonRestock": "Restock",
+  "inventoryReasonWastage": "Wastage",
+  "inventoryReasonCorrection": "Correction",
+  "inventoryReasonProduction": "Production",
+  "inventoryLastReason": "Last reason: {reason}",
+  "@inventoryLastReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "inventorySmartManage": "Smart Stock Manage",
+  "inventorySmartManageSubtitle": "Review sales items by order and deduct from stock",
+  "inventoryDateRange": "Date range",
+  "inventoryToday": "Today",
+  "inventoryNoSalesInRange": "No sales items found for the selected date range.",
+  "inventoryOrderHeader": "Order {id}",
+  "@inventoryOrderHeader": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryItemColumn": "Item",
+  "inventoryUnitColumn": "Unit",
+  "inventoryQtyColumn": "Qty",
+  "inventoryStockColumn": "In Stock",
+  "inventoryNotInStock": "Not in inventory",
+  "inventoryApplyStockChanges": "Apply Stock Changes",
+  "inventoryUpdateOrderQty": "Also update order quantities if edited",
+  "inventorySmartSuccess": "Updated stock for {count} item(s)",
+  "@inventorySmartSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryInsufficientStockFor": "Insufficient stock for {name}",
+  "@inventoryInsufficientStockFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryDefaultSalesReason": "Sales deduction ({range})",
+  "@inventoryDefaultSalesReason": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "auditFeatureOrder": "Order",
+  "@auditFeatureOrder": {
+    "description": "Audit log feature label for orders"
+  },
+  "auditFeaturePaymentLedger": "Payment Ledger",
+  "@auditFeaturePaymentLedger": {
+    "description": "Audit log feature label for payment ledger"
+  },
+  "auditFeatureMenuItem": "Menu Items",
+  "@auditFeatureMenuItem": {
+    "description": "Audit log feature label for menu items"
+  },
+  "auditFeatureInventory": "Inventory",
+  "@auditFeatureInventory": {
+    "description": "Audit log feature label for inventory"
+  },
+  "auditActionCreate": "Created",
+  "@auditActionCreate": {
+    "description": "Audit log action label for create"
+  },
+  "auditActionUpdate": "Updated",
+  "@auditActionUpdate": {
+    "description": "Audit log action label for update"
+  },
+  "auditActionDelete": "Deleted",
+  "@auditActionDelete": {
+    "description": "Audit log action label for delete"
+  },
+  "auditActionAdjust": "Adjusted",
+  "@auditActionAdjust": {
+    "description": "Audit log action label for stock adjustment"
+  },
+  "auditSearchHint": "Search by summary, record, or actor...",
+  "@auditSearchHint": {
+    "description": "Search input placeholder on the audit log screen"
+  },
+  "auditFilterFeature": "Feature",
+  "@auditFilterFeature": {
+    "description": "Label for feature filter dropdown"
+  },
+  "auditFilterAllFeatures": "All features",
+  "@auditFilterAllFeatures": {
+    "description": "Option to show all audited features"
+  },
+  "auditFilterActor": "Actor",
+  "@auditFilterActor": {
+    "description": "Label for actor filter dropdown"
+  },
+  "auditFilterAllActors": "All actors",
+  "@auditFilterAllActors": {
+    "description": "Option to show all actors"
+  },
+  "auditFilterDateTime": "Date & Time",
+  "@auditFilterDateTime": {
+    "description": "Label for date and time range filter button"
+  },
+  "auditFilterClear": "Clear filters",
+  "@auditFilterClear": {
+    "description": "Button to reset all audit log filters"
+  },
+  "auditFilterFrom": "From",
+  "@auditFilterFrom": {
+    "description": "Start date and time label"
+  },
+  "auditFilterTo": "To",
+  "@auditFilterTo": {
+    "description": "End date and time label"
+  },
+  "auditFilterApply": "Apply",
+  "@auditFilterApply": {
+    "description": "Apply filter button label"
+  },
+  "auditEmptyTitle": "No audit logs found",
+  "@auditEmptyTitle": {
+    "description": "Empty state title when no audit logs match"
+  },
+  "auditEmptyBody": "Try adjusting your search or filter criteria.",
+  "@auditEmptyBody": {
+    "description": "Empty state body when no audit logs match"
+  },
+  "auditResultsCount": "{shown} of {total} logs",
+  "@auditResultsCount": {
+    "description": "Count of displayed vs total audit logs",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "auditLoadMore": "Load more",
+  "@auditLoadMore": {
+    "description": "Button to load the next page of audit logs"
+  },
+  "auditDetailsTitle": "Audit Log Details",
+  "@auditDetailsTitle": {
+    "description": "Title of the audit log detail dialog"
+  },
+  "auditFieldFeature": "Feature",
+  "@auditFieldFeature": {
+    "description": "Feature field label in audit detail view"
+  },
+  "auditFieldAction": "Action",
+  "@auditFieldAction": {
+    "description": "Action field label in audit detail view"
+  },
+  "auditFieldActor": "Actor",
+  "@auditFieldActor": {
+    "description": "Actor field label in audit detail view"
+  },
+  "auditFieldEntity": "Record",
+  "@auditFieldEntity": {
+    "description": "Record/entity field label in audit detail view"
+  },
+  "auditFieldTimestamp": "Date & Time",
+  "@auditFieldTimestamp": {
+    "description": "Timestamp field label in audit detail view"
+  },
+  "auditFieldSummary": "Summary",
+  "@auditFieldSummary": {
+    "description": "Summary field label in audit detail view"
+  },
+  "auditFieldDetails": "Change Details",
+  "@auditFieldDetails": {
+    "description": "Structured details field label in audit detail view"
+  },
+  "auditFieldDevice": "Device",
+  "@auditFieldDevice": {
+    "description": "Device ID field label in audit detail view"
+  },
+  "auditSelectDate": "Select date",
+  "@auditSelectDate": {
+    "description": "Button label to pick a date"
+  },
+  "auditSelectTime": "Select time",
+  "@auditSelectTime": {
+    "description": "Button label to pick a time"
+  }
 }
